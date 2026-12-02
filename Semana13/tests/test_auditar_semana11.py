@@ -1,4 +1,4 @@
-"""Pruebas de auditoria con contratos minimos; NO son datos del benchmark."""
+"""Pruebas de auditoria con contratos minimos. NO son datos del benchmark."""
 import json
 import tempfile
 import unittest
