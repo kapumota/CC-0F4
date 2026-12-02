@@ -7,7 +7,7 @@ Funciones
   * intervalos de confianza con bootstrap por pregunta,
   * auditoria de trazas de un agente real con metricas oficiales (EM/F1, soporte, joint).
 
-No contiene datos, trazas ni resultados precalculados.
+No contiene datos, trazas ni resultados precalculados aquí.
 """
 from __future__ import annotations
 
