@@ -1,7 +1,7 @@
 """Pruebas de contrato del CODIGO. No son datos del curso ni evidencia experimental.
 
-Los casos minimos de este archivo solo verifican formulas y flujo del modulo; los cuadernos
-y el laboratorio nunca los usan. Las cifras de clase salen del benchmark oficial.
+Los casos minimos de este archivo solo verifican formulas y flujo del modulo. 
+Los cuadernos y el laboratorio nunca los usan. Las cifras de clase salen del benchmark oficial.
 """
 import ast
 import json
