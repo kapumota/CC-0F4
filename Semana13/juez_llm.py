@@ -1,8 +1,8 @@
 """Juez LLM exploratorio sobre trazas reales de Semana 11.
 
 No reemplaza graders deterministicos, referencias humanas ni auditoria manual.
-El juicio de soporte no tiene etiqueta humana independiente: se informa como
-exploracion, nunca como veracidad demostrada ni como benchmark oficial.
+El juicio de soporte no tiene etiqueta humana independiente: se informa como exploracion, nunca como veracidad
+demostrada ni como benchmark oficial.
 """
 from __future__ import annotations
 
