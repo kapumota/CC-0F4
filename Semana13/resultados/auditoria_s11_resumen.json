@@ -1,0 +1,55 @@
+{
+  "procedencia": "/workspace/CC-0F4/Semana11/resultados/hotpot_piloto_16_trazas.jsonl",
+  "fuente_sha256": "8c266a22d9235a8e0d0ffcd5880edb3c8a31574c2bc07b0cc4c581fcc8975264",
+  "dataset_sha256_declarado": "4e9ecb5c8d3b719f624d66b60f8d56bf227f03914f5f0753d6fa1b359d7104ea",
+  "alcance": "piloto de agentes de Semana 11; no es benchmark completo",
+  "n_preguntas_pareadas": 16,
+  "arquitecturas": {
+    "single": {
+      "n_intentos": 16,
+      "n_validas": 15,
+      "n_invalidas_o_ausentes": 1,
+      "tasas_sobre_preguntas_pareadas": {
+        "answer_em": 0.3125,
+        "answer_f1": 0.45625,
+        "support_em": 0.0625,
+        "support_f1": 0.5208333333333333,
+        "joint_em": 0.0,
+        "joint_f1": 0.29583333333333334
+      },
+      "paradas": {
+        "FINALIZACION_ESTRUCTURAL": 15,
+        "JSON_INVALIDO": 1
+      },
+      "media_llamadas": 1.0
+    },
+    "supervisor_workers": {
+      "n_intentos": 16,
+      "n_validas": 3,
+      "n_invalidas_o_ausentes": 13,
+      "tasas_sobre_preguntas_pareadas": {
+        "answer_em": 0.0,
+        "answer_f1": 0.015625,
+        "support_em": 0.0,
+        "support_f1": 0.11458333333333333,
+        "joint_em": 0.0,
+        "joint_f1": 0.010416666666666666
+      },
+      "paradas": {
+        "WORKER_JSON_INVALIDO": 13,
+        "FINALIZACION_ESTRUCTURAL": 3
+      },
+      "media_llamadas": 1.1875
+    }
+  },
+  "diferencias_pareadas": {
+    "single_menos_supervisor_answer_em": 0.3125,
+    "single_menos_supervisor_answer_f1": 0.440625,
+    "single_menos_supervisor_support_em": 0.0625,
+    "single_menos_supervisor_support_f1": 0.40625,
+    "single_menos_supervisor_joint_em": 0.0,
+    "single_menos_supervisor_joint_f1": 0.28541666666666665
+  },
+  "repetibilidad": "NO MEDIDA: una sola ejecucion por pregunta y arquitectura",
+  "advertencia": "Sin potencia suficiente para afirmar superioridad; se recuentan fallos JSON como cero"
+}

@@ -1,0 +1,11 @@
+{
+  "fuente": "/workspace/CC-0F4/Semana11/resultados/hotpot_piloto_16_trazas.jsonl",
+  "source_sha256": "8c266a22d9235a8e0d0ffcd5880edb3c8a31574c2bc07b0cc4c581fcc8975264",
+  "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "n_preguntas": 4,
+  "n_intentos": 8,
+  "do_sample": false,
+  "max_new_tokens": 90,
+  "limite": "El juicio semantico no tiene validacion humana independiente"
+}

@@ -1,0 +1,8 @@
+{
+  "nombre": "juez_llm_4_a3dd6906f92d",
+  "intentos": 8,
+  "juicios_validos": 4,
+  "juicios_invalidos_o_no_realizados": 4,
+  "acuerdo_equivalencia_con_EM": 0.25,
+  "advertencia": "EM no equivale a juicio humano independiente; NO afirmar acuerdo humano ni exactitud de grounding"
+}

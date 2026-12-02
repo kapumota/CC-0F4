@@ -1,0 +1,248 @@
+{
+  "benchmark": {
+    "nombre": "HotpotQA dev-distractor",
+    "sha256": "4e9ecb5c8d3b719f624d66b60f8d56bf227f03914f5f0753d6fa1b359d7104ea",
+    "preguntas": 7405
+  },
+  "protocolo": {
+    "semilla": 2026,
+    "desarrollo": 3702,
+    "evaluacion": 3703,
+    "costo_lambda": 0.02,
+    "umbral_B": 19.144617,
+    "k_ampliado": 5,
+    "criterio_umbral": "maximiza cobertura_completa - lambda*k_medio en desarrollo",
+    "umbral_en_borde_de_rejilla": true,
+    "unidad_bootstrap": "pregunta"
+  },
+  "evaluacion": {
+    "A0": {
+      "k_medio": 1.0,
+      "support_recall": {
+        "media": 0.28014319149209777,
+        "ic95": [
+          0.27321933310186075,
+          0.28706819920784943
+        ],
+        "n": 3703
+      },
+      "cobertura_completa": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 3703
+      }
+    },
+    "A1": {
+      "k_medio": 5.0,
+      "support_recall": {
+        "media": 0.6039276391085735,
+        "ic95": [
+          0.5940519752324369,
+          0.614168008885974
+        ],
+        "n": 3703
+      },
+      "cobertura_completa": {
+        "media": 0.2959762354847421,
+        "ic95": [
+          0.28112341344855524,
+          0.3110991088306778
+        ],
+        "n": 3703
+      }
+    },
+    "B": {
+      "k_medio": 4.598163651093707,
+      "support_recall": {
+        "media": 0.5716024973316358,
+        "ic95": [
+          0.561962469297738,
+          0.5814223586409989
+        ],
+        "n": 3703
+      },
+      "cobertura_completa": {
+        "media": 0.2557385903321631,
+        "ic95": [
+          0.2422360248447205,
+          0.2700513097488523
+        ],
+        "n": 3703
+      }
+    }
+  },
+  "pareado": {
+    "B_menos_A0": {
+      "cobertura_completa": {
+        "media": 0.2557385903321631,
+        "ic95": [
+          0.2422360248447205,
+          0.2700513097488523
+        ],
+        "n": 3703
+      },
+      "support_recall": {
+        "media": 0.2914593058395381,
+        "ic95": [
+          0.28238908606921037,
+          0.3004048197728997
+        ],
+        "n": 3703
+      }
+    },
+    "A1_menos_B": {
+      "cobertura_completa": {
+        "media": 0.04023764515257899,
+        "ic95": [
+          0.034026465028355386,
+          0.046718876586551446
+        ],
+        "n": 3703
+      },
+      "support_recall": {
+        "media": 0.03232514177693762,
+        "ic95": [
+          0.02846318300477091,
+          0.03642542082995769
+        ],
+        "n": 3703
+      }
+    }
+  },
+  "por_tipo": {
+    "bridge": {
+      "n": 2933,
+      "A0": {
+        "k_medio": 1.0,
+        "support_recall": {
+          "media": 0.2897459938629389,
+          "ic95": [
+            0.2825166922377543,
+            0.29770755199454485
+          ],
+          "n": 2933
+        },
+        "cobertura_completa": {
+          "media": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "n": 2933
+        }
+      },
+      "A1": {
+        "k_medio": 5.0,
+        "support_recall": {
+          "media": 0.6021857191563976,
+          "ic95": [
+            0.591553950935983,
+            0.6129796405435682
+          ],
+          "n": 2933
+        },
+        "cobertura_completa": {
+          "media": 0.280600068189567,
+          "ic95": [
+            0.26389362427548585,
+            0.2969655642686669
+          ],
+          "n": 2933
+        }
+      },
+      "B": {
+        "k_medio": 4.509035117627003,
+        "support_recall": {
+          "media": 0.5632494764015391,
+          "ic95": [
+            0.553009757602325,
+            0.573648699933434
+          ],
+          "n": 2933
+        },
+        "cobertura_completa": {
+          "media": 0.23184452778724854,
+          "ic95": [
+            0.2165018752130924,
+            0.2478690760313672
+          ],
+          "n": 2933
+        }
+      }
+    },
+    "comparison": {
+      "n": 770,
+      "A0": {
+        "k_medio": 1.0,
+        "support_recall": {
+          "media": 0.24356524427953,
+          "ic95": [
+            0.2266115491651206,
+            0.25984577922077917
+          ],
+          "n": 770
+        },
+        "cobertura_completa": {
+          "media": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "n": 770
+        }
+      },
+      "A1": {
+        "k_medio": 5.0,
+        "support_recall": {
+          "media": 0.6105627705627705,
+          "ic95": [
+            0.5885416666666666,
+            0.634551948051948
+          ],
+          "n": 770
+        },
+        "cobertura_completa": {
+          "media": 0.35454545454545455,
+          "ic95": [
+            0.3220779220779221,
+            0.38961038961038963
+          ],
+          "n": 770
+        }
+      },
+      "B": {
+        "k_medio": 4.937662337662338,
+        "support_recall": {
+          "media": 0.6034199134199134,
+          "ic95": [
+            0.5810948515769944,
+            0.6277182282003712
+          ],
+          "n": 770
+        },
+        "cobertura_completa": {
+          "media": 0.34675324675324676,
+          "ic95": [
+            0.3142857142857143,
+            0.38181818181818183
+          ],
+          "n": 770
+        }
+      }
+    }
+  },
+  "no_medido": [
+    "calidad de respuestas de un agente",
+    "LLM-as-Judge",
+    "pass@k",
+    "pass^k"
+  ],
+  "limitaciones": [
+    "A0/A1/B son politicas deterministas de recuperacion BM25 sobre oraciones, no agentes LLM.",
+    "El escenario distractor entrega 10 parrafos por pregunta, no es busqueda abierta.",
+    "El umbral de B solo decide entre k=1 y k=5; no modela reformulacion de consultas."
+  ]
+}

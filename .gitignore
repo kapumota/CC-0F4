@@ -78,3 +78,8 @@ Thumbs.db
 /Semana12/datos/importacion/
 /Semana12/datos/*.tmp
 /Semana12/datos/*.part
+
+# Datos descargados para la Semana 13
+/Semana13/datos/hotpot_dev_distractor_v1.json
+/Semana13/datos/*.part
+/Semana13/datos/*.tmp
