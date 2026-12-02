@@ -1,7 +1,6 @@
 """Semana 13: adapta y recalifica trazas REALES de la Semana 11.
 
-Se leen exclusivamente trazas JSONL producidas por el piloto de Semana 11.
-Las etiquetas de HotpotQA se usan SOLO en el evaluador, no en el agente.
+Se leen exclusivamente trazas JSONL producidas por el piloto de Semana 11. Las etiquetas de HotpotQA se usan SOLO en el evaluador, no en el agente.
 No se fabrican preguntas, respuestas ni puntajes cuando falta un archivo.
 """
 from __future__ import annotations
