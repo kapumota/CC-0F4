@@ -1,4 +1,4 @@
-### Semana 13. Evaluación de agentes y graders
+### Semana 13:  Evaluación de agentes y graders
 
 #### Objetivo y alcance
 
@@ -12,30 +12,16 @@ El modulo `auditar_semana11.py` lee las trazas reales `Semana11/resultados/hotpo
 
 **Interpretación del piloto real de la Semana 11.**
 
-El piloto contiene 32 ejecuciones sobre 16 preguntas
-pareadas. La arquitectura single registra 15 de 16
-finalizaciones estructuralmente válidas (93,75 %),
-mientras supervisor_workers registra 3 de 16 (18,75 %).
+El piloto contiene 32 ejecuciones sobre 16 preguntas pareadas. La arquitectura single registra 15 de 16 finalizaciones estructuralmente válidas (93,75 %), mientras supervisor_workers registra 3 de 16 (18,75 %).
 
-De las 14 ejecuciones inválidas, 13 corresponden a
-WORKER_JSON_INVALIDO en supervisor_workers y una a
-JSON_INVALIDO en single.
+De las 14 ejecuciones inválidas, 13 corresponden a WORKER_JSON_INVALIDO en supervisor_workers y una a JSON_INVALIDO en single.
 
-La diferencia observada está fuertemente condicionada
-por el incumplimiento de los contratos JSON. Por tanto,
-los resultados caracterizan la confiabilidad operacional
-de las implementaciones evaluadas, pero no permiten
-aislar la capacidad de razonamiento de las arquitecturas.
+La diferencia observada está fuertemente condicionada por el incumplimiento de los contratos JSON. Por tanto, los resultados caracterizan la confiabilidad operacional de las implementaciones evaluadas, pero no permiten aislar la capacidad de razonamiento de las arquitecturas.
 
-La evaluación principal debe conservar todos los intentos
-y asignar cero a las ejecuciones inválidas. Las métricas
-calculadas únicamente sobre ejecuciones válidas son
-descriptivas y no constituyen una comparación equivalente
-entre arquitecturas.
+La evaluación principal debe conservar todos los intentos y asignar cero a las ejecuciones inválidas. Las métricas
+calculadas únicamente sobre ejecuciones válidas son descriptivas y no constituyen una comparación equivalente entre arquitecturas.
 
-Estos resultados proceden del piloto original de la
-Semana 11. No representan nuevas inferencias ni permiten
-establecer superioridad estadística.
+Estos resultados proceden del piloto original de la Semana 11. No representan nuevas inferencias ni permiten establecer superioridad estadística.
 
 #### Materiales de la semana
 
@@ -48,11 +34,9 @@ establecer superioridad estadística.
 
 Se utiliza la imagen Docker oficial del curso.
 
-La Semana 13 puede ejecutarse exclusivamente con CPU.
-No requiere reconstruir la imagen ni disponer de GPU.
+La Semana 13 puede ejecutarse exclusivamente con CPU. No requiere reconstruir la imagen ni disponer de GPU.
 
-Los datos de HotpotQA se reutilizan desde la Semana 11
-cuando estan disponibles.
+Los datos de HotpotQA se reutilizan desde la Semana 11 cuando estan disponibles.
 
 #### Ejecucion en Docker Desktop y JupyterLab
 
