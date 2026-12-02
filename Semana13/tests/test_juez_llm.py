@@ -1,4 +1,5 @@
 """Pruebas del contrato del juez sin ejecutar ningun modelo."""
+
 import unittest
 from Semana13.juez_llm import parse_judge_json
 
