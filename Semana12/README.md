@@ -1,88 +1,92 @@
-### Semana 12: optimización y presupuesto de contexto
+### Semana 12: Optimización y presupuesto de contexto
 
-Dos horas de teoría y cuatro horas de laboratorio. Se utilizan preguntas humanas de SQuAD v1.1 dev completo. No se requieren GPU, token, API de pago ni entrenamiento de modelos. La versión v2 amplía los análisis del material anterior sin cambiar el ranking TF-IDF ni la política adaptativa.
+**Dos horas de teoría y cuatro horas de laboratorio.** Se utilizan preguntas humanas del conjunto completo SQuAD v1.1 dev. No se requieren GPU, tokens de acceso, API de pago ni entrenamiento de modelos. La versión v2 amplía los análisis anteriores sin cambiar el ranking TF-IDF ni la política adaptativa.
 
-#### Objetivos
+#### Recursos
+
+- [Lectura12-CC-0F4.md](Lectura12-CC-0F4.md): fundamentos teóricos.
+- [Cuaderno12-CC-0F4.ipynb](Cuaderno12-CC-0F4.ipynb): experimentación guiada.
+- [Laboratorio12-CC-0F4.ipynb](Laboratorio12-CC-0F4.ipynb): actividades de análisis.
+- [retrieval_real.py](retrieval_real.py): implementación del benchmark y verificación de evidencias.
+
+#### 1. Objetivos
 
 Comparar políticas de contexto fijo y adaptativo, estudiar el compromiso calidad-costo, calibrar sin etiquetas de prueba, calcular incertidumbre por conglomerados y analizar errores reales. Distinguir recuperación, generación, adaptación de pesos y test-time compute.
 
-#### Instalación del paquete v2
+#### 2. Entorno de ejecución
 
-Extraer el ZIP en Downloads. Desde Git Bash de Windows, ejecutar `find /c/Users/kapum/Downloads -maxdepth 5 -name instalar_semana12.py`. Desde la raíz de CC-0F4, ejecutar `py -3 RUTA_AL_INSTALADOR --repo .` con la ruta devuelta (entre comillas si tiene espacios). Revisar el DRY-RUN; para aplicar añadir `--apply`. 
+Utiliza el contenedor Docker y JupyterLab proporcionados para el curso. Los materiales están disponibles en el repositorio oficial: https://github.com/kapumota/CC-0F4.
 
-El instalador solo escribe los archivos enumerados de Semana12, respalda los reemplazados en `.ccf04/semana12-backups/` y no toca datasets, CSV de resultados, otras semanas ni Git. No es necesario instalar de nuevo si los archivos ya coinciden.
+No se requiere ningún ZIP adicional ni instalador independiente. Si el repositorio está montado desde el equipo anfitrión, actualízalo mediante Git desde ese equipo, preservando los cambios personales. Si los materiales forman parte de la imagen Docker, utiliza la versión actualizada proporcionada para el curso.
 
-#### Datos y preparación
+Dependencias comunes: Python, NumPy, pandas, scikit-learn, matplotlib y Jupyter.
 
-Fuente original: [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/). Espejo del proyecto: [dev-v1.1.json](https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/dev-v1.1.json). El archivo debe contener 48 artículos, 2067 párrafos y 10570 preguntas. Tamaño: 4854279 bytes. SHA-256:
-
-`95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9`
-
-Dependencias comunes: Python, NumPy, pandas, scikit-learn, matplotlib y Jupyter. Desde la terminal de Docker, en la raíz del repositorio:
+Abre JupyterLab y selecciona `File > New > Terminal`. Todos los comandos siguientes se ejecutan dentro del contenedor, desde la raíz del repositorio:
 
 ```bash
 cd /workspace/CC-0F4
+```
+
+#### 3. Datos originales y verificación
+
+Fuente original: [SQuAD](https://rajpurkar.github.io/SQuAD-explorer/). Espejo oficial del proyecto: [dev-v1.1.json](https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/dev-v1.1.json).
+
+| Característica | Valor |
+|---|---:|
+| Artículos | 48 |
+| Párrafos | 2067 |
+| Preguntas humanas | 10570 |
+| Tamaño en bytes | 4854279 |
+
+Archivo esperado: `Semana12/datos/dev-v1.1.json`.
+
+SHA-256 esperado:
+
+```text
+95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9
+```
+
+Antes de abrir los cuadernos, verifica los datos:
+
+```bash
 python -m Semana12.retrieval_real --check
 ```
 
-Si falta el archivo, buscar primero el original ya utilizado en Semana 9:
-
-```bash
-find Semana9 -type f -name dev-v1.1.json
-```
-
-Si se encuentra, ejecutar `--prepare --origen` con la ruta exacta que devuelve `find`. No utilizar los JSONL derivados. Si no existe una copia original, ejecutar:
+Si el archivo falta, ejecuta:
 
 ```bash
 python -m Semana12.retrieval_real --prepare
-```
-
-El programa prueba la fuente original y su espejo, comprobando tamaño y SHA-256. Si ambas fallan dentro de Docker, descargar en Git Bash de Windows:
-
-```bash
-cd /c/Users/kapum/CC-0F4
-mkdir -p Semana12/datos/importacion
-curl -fL --retry 2 -o Semana12/datos/importacion/dev-v1.1.json.part https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/master/dataset/dev-v1.1.json
-```
-
-Solo si curl termina correctamente, verificar y renombrar:
-
-```bash
-cd Semana12/datos/importacion
-printf '%s  %s\n' '95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9' 'dev-v1.1.json.part' | sha256sum -c - && mv dev-v1.1.json.part dev-v1.1.json
-```
-
-En Docker:
-
-```bash
-cd /workspace/CC-0F4
-python -m Semana12.retrieval_real --prepare --origen Semana12/datos/importacion/dev-v1.1.json
 python -m Semana12.retrieval_real --check
 ```
 
-No hay modo reducido ni sustitutos. Un archivo existente incorrecto se rechaza; no se sobrescribe silenciosamente.
+También puedes importar una copia original previamente descargada mediante `--prepare --origen RUTA_AL_ARCHIVO`. No utilices los JSONL derivados de la Semana 9: no son el archivo original exigido. El módulo comprueba tamaño y SHA-256 antes de aceptar los datos. Si existe un archivo incorrecto, conserva una copia fuera del directorio de datos antes de retirarlo y preparar nuevamente el original. No existe un modo reducido ni se admiten sustitutos sintéticos.
 
-#### Ejecución y conservación de evidencias
+La descarga requiere Internet; con las dependencias y los datos instalados, la evaluación puede realizarse sin conexión.
+
+#### 4. Pruebas y ejecución experimental
 
 ```bash
 python -m unittest discover -s Semana12/tests -t . -p 'test_*.py' -v
+python -m Semana12.retrieval_real --check
 python -m Semana12.retrieval_real --run
 python -m Semana12.retrieval_real --check-results
 ```
 
-La primera ejecución v2 calcula TF-IDF y el ranking una sola vez para las 10570 preguntas frente a 2067 párrafos. Las políticas, remuestreos y semillas reutilizan ese ranking. Los resultados se guardan en `Semana12/resultados/v2/`, sin tocar los archivos de la versión anterior. Las siguientes ejecuciones de `--run` reutilizan las salidas completas si las huellas del código, los datos declarados y los CSV coinciden. Si el código o las salidas cambiaron, se detiene; conservar la carpeta v2 antes de regenerar deliberadamente una nueva ejecución. 
+Las pruebas unitarias verifican propiedades de ingeniería; no constituyen resultados experimentales sobre SQuAD. La prueba de integración con el dataset requiere el original instalado.
 
-El comando `--check` verifica los bytes del dataset; `--check-results` verifica los artefactos almacenados, sin inferencia ni ranking.
+La primera ejecución v2 calcula TF-IDF y el ranking una sola vez para las 10570 preguntas frente a 2067 párrafos. Las políticas, remuestreos y semillas reutilizan ese ranking. Los resultados se guardan en `Semana12/resultados/v2/`, sin modificar las evidencias de la versión anterior.
 
-#### Diseño experimental
+Si las salidas v2 ya existen y sus huellas son válidas, `--run` las reutiliza sin repetir el ranking. El comando `--check-results` verifica los artefactos almacenados y la huella del código, sin ejecutar un nuevo ranking; no reemplaza `--check`, que verifica el dataset local. Si el código o los artefactos han cambiado, el programa rechaza la reutilización. Conserva la carpeta v2 antes de regenerar deliberadamente una nueva ejecución.
 
-- Partición principal por artículo, semilla 2026, 24 artículos para desarrollo y 24 para prueba. El índice incluye todos los párrafos y no usa etiquetas. El conjunto de prueba es interno al dev público, no el test oculto de SQuAD.
-- A0 (top-1), F2 (top-2), F3 (top-3), F4 (top-4), A1 (top-5). B utiliza top-1 o top-5 según el margen entre las primeras dos similitudes. Los ocho umbrales candidatos se conservan. Para lambda = 0.025, el umbral y el mejor baseline fijo se eligen exclusivamente en desarrollo; los empates prefieren el menor umbral o k.
-- Utilidad por pregunta = acierto - lambda x párrafos. Los promedios principales ponderan cada pregunta por igual. El IC95 percentil usa 2000 remuestreos de artículos completos, con denominador de preguntas recalculado en cada réplica; se informa además el estimando macro por artículo, sin confundirlo con el micro.
-- Comparación a presupuesto medio igual: interpolación de las tasas top-k adyacentes con peso determinado por el costo medio de B, sin utilizar las etiquetas para escoger el peso. Es el acierto esperado de una mezcla aleatoria independiente de la pregunta, no una ejecución aleatoria ni una comparación contra el mejor algoritmo posible. En cada réplica bootstrap se iguala de nuevo el costo. La diferencia de utilidad coincide con la diferencia de acierto a igual costo.
-- Sensibilidad de lambda: malla 0 a 0.100 en pasos 0.001, tanto B congelada como B recalibrada en desarrollo para cada lambda. La frontera exacta de políticas congeladas se calcula por cruces de rectas (los extremos pueden ser empates). No seleccionar la política usando el test. Las ocho semillas 2026 a 2033 son un análisis de sensibilidad, no ocho pruebas independientes ni una búsqueda de la mejor semilla.
+#### 5. Diseño experimental
 
-#### Archivos de resultados
+- Partición principal por artículo, semilla 2026: 24 artículos para desarrollo y 24 para prueba. El índice incluye todos los párrafos y no usa etiquetas. El conjunto de prueba es interno al dev público, no el test oculto de SQuAD.
+- A0 (top-1), F2 (top-2), F3 (top-3), F4 (top-4), A1 (top-5). B utiliza top-1 o top-5 según el margen entre las primeras dos similitudes. Se conservan los ocho umbrales candidatos. Para lambda = 0.025, el umbral y el mejor baseline fijo se eligen exclusivamente en desarrollo; los empates prefieren el menor umbral o k.
+- Utilidad por pregunta = acierto - lambda x párrafos. Los promedios principales ponderan cada pregunta por igual. El IC95 percentil utiliza 2000 remuestreos de artículos completos, con denominador de preguntas recalculado en cada réplica; se informa además el estimando macro por artículo, sin confundirlo con el micro.
+- Comparación a presupuesto medio igual: interpolación de tasas top-k adyacentes con peso determinado por el costo medio de B, sin utilizar etiquetas para escoger el peso. Es el acierto esperado de una mezcla aleatoria independiente de la pregunta, no una ejecución aleatoria ni una comparación contra el mejor algoritmo posible. En cada réplica bootstrap se iguala de nuevo el costo. La diferencia de utilidad coincide con la diferencia de acierto a igual costo.
+- Sensibilidad de lambda: malla de 0 a 0.100 en pasos 0.001, tanto B congelada como B recalibrada en desarrollo para cada lambda. La frontera exacta de políticas congeladas se calcula por cruces de rectas (los extremos pueden ser empates). No seleccionar la política usando el test. Las ocho semillas 2026 a 2033 son un análisis de sensibilidad, no ocho pruebas independientes ni una búsqueda de la mejor semilla.
+
+#### 6. Archivos de resultados
 
 | Archivo dentro de resultados/v2 | Contenido |
 |---|---|
@@ -98,25 +102,29 @@ El comando `--check` verifica los bytes del dataset; `--check-results` verifica 
 | desglose_tipo_pregunta.csv | Métricas por palabra interrogativa inicial |
 | particion_articulos.csv | Asignación de artículos |
 
-Las pruebas aritméticas de ingeniería no contienen preguntas fabricadas ni constituyen un benchmark; la prueba de integración con el dataset requiere el original instalado. No se adjuntan valores experimentales precalculados. Los resultados de la primera versión reportados por el docente motivan los análisis adicionales; las cifras v2 deben salir de los archivos generados en Docker.
+Las cifras v2 deben proceder de ejecuciones reales y verificables. Los resultados de la primera versión reportados por el docente motivan los análisis adicionales. Distingue una ejecución nueva de la reutilización de artefactos previamente verificados.
 
-#### Uso de los cuadernos
+#### 7. Uso del cuaderno y laboratorio
 
-Abrir `Cuaderno12-CC-0F4.ipynb` para teoría (120 minutos) y `Laboratorio12-CC-0F4.ipynb` para actividades (240 minutos). Los cuadernos reutilizan las salidas verificadas y no descargan datos. La primera ejecución del benchmark debe realizarse desde la terminal. El laboratorio requiere programar celdas de análisis y defender decisiones con evidencia real.
+Después de verificar los datos y los resultados, abre desde JupyterLab:
 
-#### Límites de interpretación
+- `Semana12/Cuaderno12-CC-0F4.ipynb`: teoría (120 minutos).
+- `Semana12/Laboratorio12-CC-0F4.ipynb`: actividades (240 minutos).
 
-Las preguntas fueron redactadas por personas que tenían acceso al párrafo fuente, lo que puede favorecer la recuperación léxica. Solo hay una referencia de párrafo por pregunta; otros pasajes pueden ser válidos. El análisis secundario se diseñó después de observar resultados de la primera versión. No se evalúan respuestas LLM, tokens, costo de API, razonamiento ni LoRA. Un párrafo no tiene longitud constante; la utilidad usa un costo convencional, no un costo físico. Las bandas bootstrap son exploratorias, condicionales a las políticas ajustadas; no ajustadas por comparaciones múltiples.
+Los cuadernos reutilizan las salidas verificadas y no descargan datos. La primera ejecución del benchmark debe realizarse desde la terminal. El laboratorio requiere programar celdas de análisis y defender decisiones con evidencia real.
 
-#### Git
+#### 8. Límites de interpretación
 
-Antes de añadir archivos, verificar que el `.gitignore` general contenga estas reglas (añadirlas si faltan):
+Las preguntas fueron redactadas por personas que tenían acceso al párrafo fuente, lo que puede favorecer la recuperación léxica. Solo hay una referencia de párrafo por pregunta; otros pasajes pueden ser válidos. El análisis secundario se diseñó después de observar resultados de la primera versión.
 
-```gitignore
-/Semana12/datos/dev-v1.1.json
-/Semana12/datos/importacion/
-/Semana12/datos/*.tmp
-/Semana12/datos/*.part
-```
+No se evalúan respuestas LLM, tokens, costo de API, razonamiento ni LoRA. Un párrafo no tiene longitud constante, la utilidad usa un costo convencional, no un costo físico. Las bandas bootstrap son exploratorias, condicionales a las políticas ajustadas y no ajustadas por comparaciones múltiples.
 
-Conservar la documentación de datos. Revisar individualmente los resultados antes de publicar; no incluir el dataset ni modificar otras semanas. El paquete no modifica `.gitignore` ni realiza operaciones Git.
+#### 9. Procedencia y conservación de los datos
+
+El archivo `datos/dev-v1.1.json` debe conservar sus bytes originales. Las copias auxiliares en `datos/importacion/`, los archivos `.tmp` y `.part` no forman parte de los materiales necesarios para el estudiante.
+
+Referencia: Rajpurkar et al. (2016), SQuAD: 100,000+ Questions for Machine Comprehension of Text. https://arxiv.org/abs/1606.05250
+
+Fuente: https://rajpurkar.github.io/SQuAD-explorer/
+
+Licencia del dataset: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Conserva la atribución a SQuAD y a los artículos originales de Wikipedia.
