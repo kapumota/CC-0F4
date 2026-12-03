@@ -68,9 +68,10 @@ Thumbs.db
 /Semana10/datos/*.sqlite3-journal
 /Semana10/datos/*.sqlite3-wal
 /Semana10/datos/*.sqlite3-shm
-/Semana11/datos/hotpot_dev_distractor_v1.json
+/Semana10/datos/*.jsonl -text
 /Semana11/datos/*.part
 /Semana11/datos/*.tmp
+/Semana11/datos/hotpot_dev_distractor_v1.json -tex
 
 /Semana11/datos/importacion/
 /Semana12/datos/dev-v1.1.json
