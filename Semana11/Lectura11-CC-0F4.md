@@ -2,7 +2,6 @@
 
 **Curso:** CC-0F4, Tópicos de Ciencia de la Computación I.
 
-**Dedicación:** dos horas de teoría y cuatro de laboratorio.
 
 **Pregunta central:** ¿qué añade la separación en trabajadores a un sistema de recuperación y respuesta, y cómo se mide su utilidad sin confundir la corrección de los contratos con la calidad de la respuesta?
 
