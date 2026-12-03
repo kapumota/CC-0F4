@@ -1,4 +1,4 @@
-"""Pruebas de ingeniería con entradas mínimas, NO benchmark experimental."""
+"""Pruebas de ingeniería con entradas mínimas, no benchmark experimental."""
 from __future__ import annotations
 
 import copy
