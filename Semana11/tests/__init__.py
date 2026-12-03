@@ -1,1 +1,1 @@
-"""Pruebas locales de Semana 11."""
+"""Pruebas locales de la semana 11."""
