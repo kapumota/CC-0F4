@@ -1,118 +1,173 @@
-### Semana 11: coordinación de agentes y evaluación con HotpotQA
+### Semana 11: Coordinación de agentes y evaluación con HotpotQA
 
-Esta semana corresponde a dos horas de teoría y cuatro horas de laboratorio de CC-0F4.
-Se mantienen tres materiales centrales: `Lectura11-CC-0F4.md`, `Cuaderno11-CC-0F4.ipynb` y `Laboratorio11-CC-0F4.ipynb`.
-La implementación Python evita copiar grandes bloques de código en los cuadernos.
+**Dos horas de teoría y cuatro horas de laboratorio.**
 
-#### Objetivos y separación de evidencias
+Los recursos centrales de la semana son:
 
-El curso distingue tres componentes que no deben confundirse:
+- [Lectura11-CC-0F4.md](Lectura11-CC-0F4.md): fundamentos teóricos.
+- [Cuaderno11-CC-0F4.ipynb](Cuaderno11-CC-0F4.ipynb): explicación y experimentación guiada.
+- [Laboratorio11-CC-0F4.ipynb](Laboratorio11-CC-0F4.ipynb): experimentación práctica.
 
-1. Recuperación BM25 de oraciones sobre las 7.405 preguntas originales de HotpotQA dev distractor. Se usa el contexto suministrado con cada pregunta, no una búsqueda en toda Wikipedia.
-2. Contratos y coordinación de mensajes con pizarra de solo adición. Las pruebas de corrupción de mensajes son unitarias, no un resultado empírico sobre HotpotQA.
-3. Piloto opcional de agentes LLM reales, con un mismo modelo Qwen para agente único y supervisor con dos trabajadores. El supervisor es determinista y **los trabajadores seleccionan evidencia y generan respuestas con inferencias reales**.
+Los módulos de Python proporcionan implementaciones reutilizables para evitar duplicar código en los cuadernos.
 
-La comparación de agentes no iguala el número de llamadas ni el presupuesto de inferencia. Sirve para analizar fallos, costos y calidad en un piloto exploratorio, no para afirmar superioridad científica.
+#### 1. Objetivos y separación de evidencias
 
-#### Datos originales
+Se distinguen tres componentes experimentales:
 
-Fuente: [HotpotQA](https://hotpotqa.github.io/), archivo público `hotpot_dev_distractor_v1.json`, 7.405 preguntas humanas y oraciones de apoyo anotadas.
-El hash SHA-256 oficial aceptado por el código es `4e9ecb5c8d3b719f624d66b60f8d56bf227f03914f5f0753d6fa1b359d7104ea`.
-La fuente se descarga o se copia desde el archivo oficial ya disponible; no se generan consultas sintéticas para la evaluación.
-Las respuestas y los `supporting_facts` se consultan solamente después de obtener la predicción.
+- Recuperación BM25 de oraciones sobre las 7.405 preguntas originales de HotpotQA dev distractor.
+- Contratos de comunicación y coordinación de agentes mediante una pizarra compartida de solo adición.
+- Piloto opcional con agentes basados en un LLM real, comparando un agente único y una arquitectura de supervisor con dos trabajadores.
 
-Las transcripciones y eventos de LangGraph revisados en el paquete anterior se aprovechan como antecedentes didácticos de contratos y fallos. Sus 23 preguntas redactadas para clase y 15 resúmenes no se utilizan como benchmark.
+La recuperación utiliza el contexto proporcionado con cada pregunta. No se realiza una búsqueda sobre toda Wikipedia.
 
-#### Instalación en Windows, Git Bash y Docker Desktop
+Las pruebas de corrupción de mensajes y validación de contratos son pruebas unitarias de ingeniería, no resultados experimentales sobre HotpotQA.
 
-Ubicaciones de trabajo confirmadas:
+El supervisor es determinista. Los trabajadores seleccionan evidencia y generan respuestas mediante inferencias reales del modelo Qwen.
 
-- ZIP y carpeta extraída: `C:\Users\kapum\Downloads`
-- Repositorio local: `C:\Users\kapum\CC-0F4`
-- Repositorio montado en Docker/JupyterLab: `/workspace/CC-0F4`
+La comparación entre arquitecturas no iguala el número de llamadas ni el presupuesto de inferencia. Su propósito es analizar calidad, costos y fallos en un piloto exploratorio, sin afirmar superioridad científica.
 
-Después de extraer el ZIP, localiza el instalador desde Git Bash:
+#### 2. Datos originales
 
-```bash
-cd /c/Users/kapum/CC-0F4
-find /c/Users/kapum/Downloads -maxdepth 5 -name instalar_semana11.py
+Se utiliza el conjunto de datos [HotpotQA](https://hotpotqa.github.io/), partición pública dev distractor.
+
+| Característica | Valor |
+|---|---|
+| Archivo | `hotpot_dev_distractor_v1.json` |
+| Preguntas originales | 7.405 |
+| Preguntas Bridge | 5.918 |
+| Preguntas Comparison | 1.487 |
+| Tamaño | 46.320.117 bytes |
+| Licencia | CC BY-SA 4.0 |
+| Presupuesto de recuperación | 14 oraciones |
+
+El archivo original se encuentra en:
+
+`Semana11/datos/hotpot_dev_distractor_v1.json`
+
+Su hash SHA-256 esperado es:
+
+```text
+4e9ecb5c8d3b719f624d66b60f8d56bf227f03914f5f0753d6fa1b359d7104ea
 ```
 
-Con la carpeta de descarga sugerida, primero inspecciona sin cambios y después aplica:
+Las respuestas humanas y las anotaciones `supporting_facts` se utilizan exclusivamente durante la evaluación, después de obtener las predicciones.
+
+No se generan preguntas, respuestas ni documentos sintéticos para sustituir los datos originales.
+
+#### 3. Actualización del repositorio
+
+Los materiales se encuentran disponibles en el repositorio oficial:
+
+https://github.com/kapumota/CC-0F4
+
+Se utiliza exclusivamente el entorno Docker y JupyterLab configurado para el curso. No se requiere un ZIP adicional ni un instalador independiente.
+
+Si el repositorio está montado desde el equipo anfitrión, puede actualizarse mediante Git Bash desde su directorio raíz:
 
 ```bash
-py -3 /c/Users/kapum/Downloads/CC0F4_Semana11_HotpotQA_Integrada/instalar_semana11.py --repo .
-py -3 /c/Users/kapum/Downloads/CC0F4_Semana11_HotpotQA_Integrada/instalar_semana11.py --repo . --apply
+git status --short
+git pull --ff-only origin main
 ```
 
-El instalador crea una copia de seguridad de cualquier archivo que sustituya, no borra actividades adicionales y no realiza commits, push ni operaciones remotas. **No copies manualmente sobre una carpeta Semana11 ya modificada**.
+Antes de actualizar, conserva los cambios personales. Si Git informa de conflictos o modificaciones incompatibles, no fuerces la actualización.
 
-#### Configuración de .gitignore
+No es necesario reconstruir la imagen Docker únicamente para actualizar los materiales del curso.
 
-El repositorio tiene un `.gitignore` general. Semana11 no incorpora otro archivo `.gitignore`.
-El instalador permite consolidar las exclusiones de datos generados en la raíz, con una comprobación estricta de las versiones originales. La operación es opcional y separada de la instalación docente:
+#### 4. Ejecución desde Docker y JupyterLab
 
-```bash
-py -3 /c/Users/kapum/Downloads/CC0F4_Semana11_HotpotQA_Integrada/instalar_semana11.py --repo . --consolidar-ignores
-py -3 /c/Users/kapum/Downloads/CC0F4_Semana11_HotpotQA_Integrada/instalar_semana11.py --repo . --consolidar-ignores --apply
-```
+Abre el entorno JupyterLab y selecciona `File > New > Terminal`.
 
-Esta consolidación mueve las reglas específicas de datos QMSum y HotpotQA al `.gitignore` general y solo retira `Semana10/.gitignore` si coincide exactamente con la versión auditada; no modifica datos existentes. Si el archivo general o el de Semana10 cambiaron, la operación se detiene y no fuerza nada.
-
-#### Pruebas y evaluación en Docker
-
-Abre Docker Desktop, tu JupyterLab habitual y `File > New > Terminal`. Ejecuta:
+Desde el terminal del contenedor:
 
 ```bash
 cd /workspace/CC-0F4
-python -m unittest discover -s Semana11/tests -t . -p 'test_*.py' -v
-python -m Semana11.multiagente_real --preparar
-python -m Semana11.multiagente_real --verificar
-python -m Semana11.multiagente_real --evaluar-recuperacion
+pwd
+ls Semana11/
 ```
 
-La descarga se realiza una vez. Si HotpotQA ya está en otra carpeta, usa su archivo original para ahorrar descarga:
+Comprueba la disponibilidad del conjunto de datos:
+
+```bash
+ls -lh Semana11/datos/
+```
+
+Verifica su integridad:
+
+```bash
+python -m Semana11.multiagente_real --verificar
+```
+
+El resultado debe indicar 7.405 preguntas originales, el hash SHA-256 esperado y el estado `VERIFICADO`.
+
+Si falta el archivo original, ejecuta:
+
+```bash
+python -m Semana11.multiagente_real --preparar
+python -m Semana11.multiagente_real --verificar
+```
+
+La preparación descarga el archivo desde la fuente original de HotpotQA.
+
+Si el archivo existe, pero no supera la validación de integridad, conserva una copia fuera del directorio de datos antes de retirarlo y repite la preparación.
+
+También puede utilizarse una copia original previamente descargada en la Semana 13, si está disponible:
 
 ```bash
 python -m Semana11.multiagente_real --preparar --origen Semana13/datos/hotpot_dev_distractor_v1.json
 ```
 
-Si `--preparar` ya descargó y verificó el archivo, no ejecutes el comando alternativo. En caso de error de hash no se crea un corpus sustitutivo.
+Esta alternativa evita una descarga duplicada.
 
-La evaluación de recuperación procesa todas las 7.405 preguntas y genera:
+No se admiten archivos modificados ni datos sintéticos como sustitutos.
 
-- `Semana11/resultados/hotpot_recuperacion_resumen.json`
-- `Semana11/resultados/hotpot_recuperacion_7405_por_consulta.jsonl`
+Una vez verificado el dataset, la evaluación de recuperación puede realizarse sin conexión a Internet.
 
-Se reportan Recall de oraciones de apoyo, tasa AnyHit y tasa AllHit, con desglose por tipo y dificultad. No se mide generación LLM en esta etapa.
+#### 5. Pruebas unitarias
 
-#### Piloto opcional con Qwen real
-
-Antes de clase, verifica que Docker tiene suficiente RAM o GPU. El modelo de referencia es `Qwen/Qwen2.5-1.5B-Instruct`. Requiere descargar los pesos al menos una vez y usa las dependencias comunes del curso.
+Desde la raíz del repositorio:
 
 ```bash
-python -m Semana11.multiagente_real --piloto-llm 16 --modelo Qwen/Qwen2.5-1.5B-Instruct
+python -m unittest discover -s Semana11/tests -t . -p 'test_*.py' -v
 ```
 
-Las 16 preguntas se seleccionan con una regla de hash fijada antes de observar resultados, no con selección de casos favorables. Este tamaño es una comprobación exploratoria del procedimiento. **No constituye una evaluación generalizable de agentes multiagente**. Para realizar más inferencias reales, incrementa el número de preguntas con `--piloto-llm N` y registra el presupuesto del equipo antes de observar los resultados.
+Las 25 pruebas unitarias de referencia comprueban el comportamiento funcional del módulo, los contratos de comunicación y las operaciones de coordinación.
 
-El piloto registra EM, F1 de respuesta, F1 de citas, finalizaciones válidas, llamadas al modelo, tokens y tiempos. Un JSON inválido cuenta como fallo; no se repara ni se sustituye por una respuesta artificial. La verificación de citas solo asegura procedencia, no apoyo factual.
+La ejecución debe finalizar con `OK`.
 
-El resultado de la Semana 9 con Qwen 0.5B fue desfavorable para el agente; eso justifica ejecutar una prueba exploratoria en la Semana 11 antes de comprometer una comparación mayor. La versión 1.5B no garantiza mejores resultados.
+Estas pruebas son independientes de los resultados experimentales obtenidos sobre HotpotQA.
 
-#### Evaluación experimental de recuperación
+#### 6. Ejecución del cuaderno y laboratorio
 
-La evaluación utiliza las 7.405 preguntas originales de HotpotQA v1, partición dev distractor. La integridad del dataset fue comprobada mediante SHA-256 antes de iniciar los experimentos.
+Desde el explorador de JupyterLab, abre:
 
-La recuperación selecciona hasta 14 oraciones del contexto proporcionado para cada pregunta.
+- `Semana11/Cuaderno11-CC-0F4.ipynb`.
+- `Semana11/Laboratorio11-CC-0F4.ipynb`.
 
-Para ejecutar el benchmark:
+Ejecuta las celdas en orden.
+
+Ambos recursos utilizan los módulos Python del repositorio y trabajan con preguntas originales de HotpotQA.
+
+#### 7. Evaluación experimental de recuperación
+
+Ejecuta desde el terminal de JupyterLab:
 
 ```bash
 python -m Semana11.multiagente_real --evaluar-recuperacion
 ```
 
-#### Resultados de referencia
+El benchmark procesa las 7.405 preguntas originales.
+
+La recuperación BM25 selecciona hasta 14 oraciones del contexto proporcionado para cada pregunta.
+
+Las métricas principales son:
+
+- Recall de oraciones de apoyo.
+- AnyHit: recuperación de al menos una oración relevante.
+- AllHit: recuperación de todas las oraciones de apoyo anotadas.
+
+Los resultados se presentan de forma agregada y desglosados por tipo y dificultad de las preguntas.
+
+#### 8. Resultados experimentales de referencia
 
 | Tipo de pregunta | Consultas | Recall medio | AnyHit | AllHit |
 |---|---:|---:|---:|---:|
@@ -120,51 +175,122 @@ python -m Semana11.multiagente_real --evaluar-recuperacion
 | Bridge | 5918 | 0.8055 | 0.9816 | 0.5874 |
 | Comparison | 1487 | 0.8726 | 0.9825 | 0.7438 |
 
-Se realizaron dos ejecuciones completas con métricas agregadas idénticas. La segunda ejecución registró una duración total de 6.1 segundos en el entorno Docker utilizado por el docente. El tiempo puede variar según el equipo.
+En el entorno docente se realizaron dos ejecuciones completas con métricas agregadas idénticas.
 
-Los resultados se almacenan en:
+La segunda ejecución registró una duración de 6,1 segundos. El tiempo puede variar según el hardware y la configuración del contenedor.
 
-- `resultados/hotpot_recuperacion_7405_por_consulta.jsonl`
-- `resultados/hotpot_recuperacion_resumen.json`
+Los estudiantes deben ejecutar nuevamente los experimentos y contrastar sus resultados con los valores de referencia.
 
-#### Interpretación y limitaciones
+Un resultado elevado de AnyHit no garantiza que se haya recuperado toda la evidencia necesaria para responder una pregunta.
 
-El benchmark evalúa recuperación de evidencia, no generación de respuestas.
+#### 9. Piloto opcional con Qwen real
 
-Cada pregunta dispone de su propio conjunto de párrafos distractores. No se realiza recuperación sobre un corpus documental abierto.
+El modelo de referencia es:
 
-Las evidencias de referencia se utilizan exclusivamente para la evaluación, no para seleccionar las oraciones recuperadas.
+`Qwen/Qwen2.5-1.5B-Instruct`
 
-Un valor elevado de AnyHit no garantiza la recuperación completa de la evidencia necesaria. Los resultados muestran una diferencia entre la recuperación parcial y completa, especialmente en las preguntas de tipo bridge.
+Antes de ejecutar el piloto, comprueba que el entorno Docker dispone de recursos suficientes de memoria RAM o GPU.
 
-Estos resultados no demuestran superioridad de una arquitectura multiagente frente a un agente único.
+```bash
+python -m Semana11.multiagente_real --piloto-llm 16 --modelo Qwen/Qwen2.5-1.5B-Instruct
+```
 
-#### Pruebas unitarias
+Los pesos del modelo deben estar disponibles localmente o descargarse durante la primera ejecución.
 
-Se ejecutaron satisfactoriamente las 25 pruebas unitarias del módulo de Semana 11. Estas pruebas verifican el comportamiento funcional del código y son independientes de la evaluación experimental sobre HotpotQA.
+El piloto compara:
 
-#### Uso de cuadernos y entregables
+- Agente único.
+- Supervisor determinista con dos trabajadores basados en LLM.
 
-Desde JupyterLab abre `Semana11/Cuaderno11-CC-0F4.ipynb` y `Semana11/Laboratorio11-CC-0F4.ipynb`. Ambos usan los módulos del repositorio y trabajan con preguntas originales.
+Las 16 preguntas se seleccionan mediante una regla de hash fijada antes de observar los resultados.
 
-El estudiante debe entregar una tabla de recuperación de 7.405 preguntas, análisis de trazas reales, pruebas de los contratos de coordinación y un diagnóstico de fallos. Si ejecutó Qwen, separará los resultados del piloto; si no, deberá declarar que la inferencia LLM no se realizó.
+Se registran las siguientes métricas:
 
-#### Limpieza y preparación para Git
+- Exact Match (EM).
+- F1 de respuesta.
+- F1 de citas.
+- Tasa de finalizaciones válidas.
+- Número de llamadas al modelo.
+- Tokens procesados y generados.
+- Tiempo de ejecución.
+- Motivos de finalización.
 
-La limpieza reutiliza la herramienta de la raíz del curso, sin eliminar datos ni resultados:
+Una respuesta JSON inválida se registra como fallo. No se sustituye por una respuesta artificial.
+
+El piloto tiene carácter exploratorio y no permite establecer conclusiones generalizables sobre la superioridad de una arquitectura multiagente.
+
+Si el modelo no puede ejecutarse, se debe declarar explícitamente que el piloto LLM no fue realizado.
+
+#### 10. Archivos de datos y resultados
+
+| Archivo | Descripción |
+|---|---|
+| `datos/hotpot_dev_distractor_v1.json` | Dataset original completo. |
+| `resultados/hotpot_recuperacion_resumen.json` | Métricas agregadas de recuperación. |
+| `resultados/hotpot_recuperacion_7405_por_consulta.jsonl` | Resultados individuales de las 7.405 preguntas. |
+| `resultados/hotpot_piloto_N_trazas.jsonl` | Trazas del piloto LLM, si se ejecutó. |
+| `resultados/hotpot_piloto_N_resumen.json` | Métricas agregadas del piloto LLM. |
+
+El archivo original de HotpotQA no debe modificarse.
+
+Los resultados de ejecuciones anteriores no sustituyen la experimentación propia.
+
+#### 11. Entregables del laboratorio
+
+El estudiante debe presentar:
+
+- Tabla de métricas de recuperación de las 7.405 preguntas.
+- Análisis de las diferencias entre preguntas Bridge y Comparison.
+- Análisis de trazas reales.
+- Evidencia de ejecución de las pruebas unitarias.
+- Verificación de los contratos de coordinación.
+- Diagnóstico de fallos recuperativos y de coordinación.
+- Interpretación de las limitaciones experimentales.
+
+Si ejecutó el piloto con Qwen, debe presentar sus resultados por separado.
+
+Si no realizó la inferencia LLM, debe indicar explícitamente esta condición, sin inventar resultados.
+
+#### 12. Mantenimiento del entorno
+
+Para identificar cachés regenerables:
 
 ```bash
 python scripts/limpiar_caches.py
+```
+
+Después de revisar los archivos identificados:
+
+```bash
 python scripts/limpiar_caches.py --apply
 ```
 
-No añadas a GitHub el archivo JSON oficial de HotpotQA; es descargable y está protegido por `.gitignore` tras la consolidación. Revisa siempre `git status --short` y `git diff --cached --name-only` antes de seleccionar archivos, para no incluir modificaciones locales de otras semanas. No hay que reconstruir la imagen Docker si el repositorio de Windows ya está montado en `/workspace/CC-0F4`.
+El limpiador conserva los datos, resultados, notebooks y modelos.
 
-#### Fuentes y limitaciones
+Evita utilizar `git add .`, `git clean -fd` o `git reset --hard` cuando tengas modificaciones pendientes que deban conservarse.
 
-- Yang et al., HotpotQA, EMNLP 2018: https://arxiv.org/abs/1809.09600
-- Wu et al., AutoGen, 2023: https://arxiv.org/abs/2308.08155
-- Anthropic, Building Effective Agents: https://www.anthropic.com/research/building-effective-agents
-- Why Do Multi-Agent LLM Systems Fail?, 2025: https://arxiv.org/abs/2503.13657
+#### 13. Limitaciones experimentales
 
-No se distribuyen puntuaciones inventadas ni se afirma éxito del agente antes de ejecutar el modelo.
+- El benchmark de recuperación evalúa localización de evidencia, no generación de respuestas.
+- Cada pregunta contiene su propio conjunto de párrafos distractores.
+- No se realiza recuperación sobre un corpus documental abierto.
+- Las evidencias humanas no se utilizan para seleccionar las oraciones recuperadas.
+- La verificación de citas asegura su procedencia, pero no demuestra apoyo factual.
+- Las arquitecturas de agentes no utilizan necesariamente el mismo presupuesto de inferencia.
+- El piloto LLM no posee alcance suficiente para establecer superioridad científica.
+- No se presentan resultados de inferencia que no hayan sido obtenidos mediante ejecuciones reales.
+
+#### 14. Fuentes y referencias
+
+- Yang et al. (2018). HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering. https://arxiv.org/abs/1809.09600
+- Wu et al. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. https://arxiv.org/abs/2308.08155
+- Anthropic. Building Effective Agents. https://www.anthropic.com/research/building-effective-agents
+- Why Do Multi-Agent LLM Systems Fail? (2025). https://arxiv.org/abs/2503.13657
+
+Fuente original de los datos: https://hotpotqa.github.io/
+
+Repositorio original: https://github.com/hotpotqa/hotpot
+
+Licencia del dataset: https://creativecommons.org/licenses/by-sa/4.0/
+
+Se debe conservar la atribución a los autores de HotpotQA y a las fuentes originales de Wikipedia, respetando las condiciones de la licencia CC BY-SA 4.0.
