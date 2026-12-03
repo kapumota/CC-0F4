@@ -61,7 +61,7 @@ python -m Semana12.retrieval_real --check
 
 También puedes importar una copia original previamente descargada mediante `--prepare --origen RUTA_AL_ARCHIVO`. No utilices los JSONL derivados de la Semana 9: no son el archivo original exigido. El módulo comprueba tamaño y SHA-256 antes de aceptar los datos. Si existe un archivo incorrecto, conserva una copia fuera del directorio de datos antes de retirarlo y preparar nuevamente el original. No existe un modo reducido ni se admiten sustitutos sintéticos.
 
-La descarga requiere Internet; con las dependencias y los datos instalados, la evaluación puede realizarse sin conexión.
+La descarga requiere Internet, con las dependencias y los datos instalados, la evaluación puede realizarse sin conexión.
 
 #### 4. Pruebas y ejecución experimental
 
@@ -108,8 +108,8 @@ Las cifras v2 deben proceder de ejecuciones reales y verificables. Los resultado
 
 Después de verificar los datos y los resultados, abre desde JupyterLab:
 
-- `Semana12/Cuaderno12-CC-0F4.ipynb`: teoría (120 minutos).
-- `Semana12/Laboratorio12-CC-0F4.ipynb`: actividades (240 minutos).
+- `Semana12/Cuaderno12-CC-0F4.ipynb`
+- `Semana12/Laboratorio12-CC-0F4.ipynb
 
 Los cuadernos reutilizan las salidas verificadas y no descargan datos. La primera ejecución del benchmark debe realizarse desde la terminal. El laboratorio requiere programar celdas de análisis y defender decisiones con evidencia real.
 
