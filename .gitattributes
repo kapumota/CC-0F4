@@ -1,4 +1,7 @@
+# Política general de finales de línea
 * text=auto eol=lf
+
+# Código fuente y documentación
 *.md text eol=lf
 *.py text eol=lf
 *.ipynb text eol=lf
@@ -6,11 +9,21 @@
 *.yaml text eol=lf
 *.yml text eol=lf
 *.csv text eol=lf
+*.sh text eol=lf
+
+# Archivos binarios
 *.png binary
 *.jpg binary
 *.jpeg binary
 *.gif binary
 *.pdf binary
-# Preservar los bytes originales de los datos verificados
+
+# Semana 9: preservar los bytes originales de SQuAD
 Semana9/datos_reales/*.jsonl -text
 Semana9/datos_reales/*.json -text
+
+# Semana 10: preservar los bytes originales de QMSum
+Semana10/datos/*.jsonl -text
+
+# Semana 11: preservar los bytes originales de HotpotQA
+Semana11/datos/hotpot_dev_distractor_v1.json -text
