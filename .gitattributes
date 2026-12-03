@@ -27,3 +27,6 @@ Semana10/datos/*.jsonl -text
 
 # Semana 11: preservar los bytes originales de HotpotQA
 Semana11/datos/hotpot_dev_distractor_v1.json -text
+
+# Semana 12: preservar SQuAD
+Semana12/datos/dev-v1.1.json -text
