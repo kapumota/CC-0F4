@@ -5,5 +5,5 @@
 *.ipynb text eol=lf
 *.md text eol=lf
 
-# Preservar el dataset original de SQuAD
+# Preservar el dataset original de SQuAD usado
 datos/dev-v1.1.json -text
