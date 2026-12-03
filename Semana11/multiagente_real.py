@@ -1,6 +1,6 @@
 """Semana 11: recuperación HotpotQA y comparación local de agentes.
 
-La recuperación usa las 7.405 preguntas originales, con evidencia humana.
+La recuperación usa las 7405 preguntas originales, con evidencia humana.
 El piloto LLM es opcional y sus resultados solo existen después de inferencia real.
 La búsqueda se limita al contexto distractor provisto para cada pregunta.
 """
