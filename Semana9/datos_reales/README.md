@@ -1,4 +1,4 @@
-### Datos reales completos de Semana 9
+### Datos reales completos de la Semana 9
 
 Los archivos derivados se generan **solo** ejecutando `python -m Semana9.prepare_real_data` o con `--source-json` y el archivo oficial `dev-v1.1.json`.
 
