@@ -11,3 +11,6 @@
 *.jpeg binary
 *.gif binary
 *.pdf binary
+# Preservar los bytes originales de los datos verificados
+Semana9/datos_reales/*.jsonl -text
+Semana9/datos_reales/*.json -text
