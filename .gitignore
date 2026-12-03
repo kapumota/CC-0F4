@@ -64,7 +64,6 @@ Thumbs.db
 .ccf04/
 .build/
 # Datos reproducibles descargados para las semanas 10 y 11.
-/Semana10/datos/*.jsonl
 /Semana10/datos/*.sqlite3
 /Semana10/datos/*.sqlite3-journal
 /Semana10/datos/*.sqlite3-wal
