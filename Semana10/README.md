@@ -1,120 +1,252 @@
 ### Semana 10: Memoria de agentes, persistencia y recuperación sobre QMSum
 
-**Dos horas de teoría y cuatro de laboratorio.** Mantiene los tres recursos centrales del curso: `Lectura10-CC-0F4.md`, `Cuaderno10-CC-0F4.ipynb` y `Laboratorio10-CC-0F4.ipynb`. Los módulos de Python son apoyos para no copiar implementaciones extensas dentro de cada cuaderno.
+**Dos horas de teoría y cuatro de laboratorio.**
+
+Los recursos centrales de la semana son:
+
+- [Lectura10-CC-0F4.md](Lectura10-CC-0F4.md): fundamentos teóricos.
+- [Cuaderno10-CC-0F4.ipynb](Cuaderno10-CC-0F4.ipynb): explicación y experimentación guiada.
+- [Laboratorio10-CC-0F4.ipynb](Laboratorio10-CC-0F4.ipynb): experimentación práctica.
+
+Los módulos de Python proporcionan implementaciones reutilizables para evitar duplicar código en los cuadernos.
 
 #### Datos y alcance
 
-Benchmark: [QMSum](https://github.com/Yale-LILY/QMSum), **Academic + Committee**, `train/val/test` íntegros; datos originales sin preguntas inventadas. El commit y los hashes de los seis archivos están congelados en `memoria_real.py`. Se excluye el dominio Product (reuniones de producto escenificadas). Las anotaciones humanas `relevant_text_span` se usan para evaluación, nunca como características de recuperación.
+Benchmark: [QMSum](https://github.com/Yale-LILY/QMSum), dominios **Academic + Committee**, con las particiones oficiales completas `train/val/test`.
 
-**Qué se compara:** ventana de los 48 turnos recientes (`working_recent`) frente a memoria persistente SQLite + BM25 top-48 (`episodic_bm25`). Ambas usan el mismo presupuesto de turnos. Se reporta Recall por turnos y AnyHit, por pregunta y global. **No hay evaluación de LLM, resumen generativo ni memoria semántica neuronal.**
+Se utilizan transcripciones y consultas humanas originales, sin datos ni preguntas generados artificialmente. Se excluye el dominio Product, correspondiente a reuniones de producto escenificadas.
 
-#### Instalación desde Windows y Git Bash
+Los seis archivos originales JSONL están disponibles en el directorio `datos/` del repositorio. El commit de origen, los tamaños y los hashes de integridad se encuentran fijados en `memoria_real.py`.
 
-Entorno utilizado en el curso:
+| Partición | Reuniones Academic | Reuniones Committee | Consultas humanas |
+|---|---:|---:|---:|
+| train | 41 | 24 | 502 |
+| val | 9 | 6 | 112 |
+| test | 9 | 6 | 115 |
+| **Total** | **59** | **36** | **729** |
 
-- Descargas de Windows: `C:\Users\kapum\Downloads`.
-- Repositorio Git local: `C:\Users\kapum\CC-0F4`.
-- Repositorio montado en Docker/JupyterLab: `/workspace/CC-0F4`.
+El conjunto comprende **95 reuniones y 729 consultas específicas humanas**.
 
-El ZIP trae `instalar_semana10.py` **en su raíz**, fuera de la carpeta `Semana10/`.
-Descarga el ZIP en `Downloads`, utiliza **Extraer todo** y comprueba que allí estén
-`instalar_semana10.py` y la carpeta `Semana10`. El instalador se ejecuta en Git Bash
-con Python de Windows; **no copies manualmente encima de una Semana10 existente**.
+Las anotaciones humanas `relevant_text_span` se utilizan exclusivamente para evaluar la recuperación, nunca como características del recuperador.
 
-Desde **Git Bash de Windows**:
+**Qué se compara:**
+
+- Ventana de los 48 turnos recientes (`working_recent`).
+- Memoria episódica persistente mediante SQLite y recuperación BM25 top-48 (`episodic_bm25`).
+
+Ambas políticas utilizan el mismo presupuesto de turnos. Se reportan las métricas Recall por turnos y AnyHit, tanto por consulta como de forma agregada.
+
+**No se evalúa la calidad de respuestas de un LLM, el resumen generativo ni la memoria semántica neuronal.**
+
+#### 1. Actualización del repositorio
+
+Los materiales se encuentran disponibles directamente en el repositorio oficial del curso:
+
+https://github.com/kapumota/CC-0F4
+
+No se requiere descargar archivos ZIP adicionales ni ejecutar instaladores independientes.
+
+Si ya tienes el repositorio local, abre Git Bash desde su directorio raíz y ejecuta:
 
 ```bash
-cd /c/Users/kapum/CC-0F4
-find /c/Users/kapum/Downloads -maxdepth 5 -type f -name instalar_semana10.py
+git status --short
+git pull --ff-only origin main
 ```
 
-Si has descomprimido el ZIP en una carpeta con el mismo nombre, los comandos son:
+Si todavía no tienes el repositorio:
 
 ```bash
-# Inspección sin cambios (DRY-RUN)
-py -3 /c/Users/kapum/Downloads/CC0F4_Semana10_QMSum_Integrada_Sin_Guia/instalar_semana10.py --repo .
-
-# Solo si la inspección muestra los cambios esperados: instalación con respaldo
-py -3 /c/Users/kapum/Downloads/CC0F4_Semana10_QMSum_Integrada_Sin_Guia/instalar_semana10.py --repo . --apply
-
-git status --short -- Semana10/
+git clone https://github.com/kapumota/CC-0F4.git
+cd CC-0F4
 ```
 
-Si el nombre de la carpeta extraída es diferente, **sustituye la ruta del script
-por la que devolvió `find`**. Si Windows no reconoce `py -3`, comprueba si
-`python --version` está disponible y usa `python` en su lugar.
+Antes de actualizar, revisa las modificaciones locales y conserva tu trabajo. No fuerces la actualización si Git informa de conflictos.
 
-El instalador respalda los archivos que sustituya en una carpeta hermana de
-`CC-0F4`, conserva cualquier actividad o archivo local adicional y no toca otras semanas.
-La reinstalación de archivos idénticos no requiere otro respaldo. No realiza commits,
-`push` ni cambios remotos. Si Git tiene modificaciones pendientes en otras semanas,
-**no las elimines**.
+#### 2. Ejecución desde Docker Desktop y JupyterLab
 
-#### Ejecución desde Docker Desktop y JupyterLab
+Utiliza el entorno Docker configurado para el curso.
 
-Abre el **JupyterLab habitual** y selecciona `File > New > Terminal`.
-Estos comandos se ejecutan **dentro de Docker**, no en Git Bash de Windows:
+El repositorio debe estar montado en:
+
+```text
+/workspace/CC-0F4
+```
+
+Abre JupyterLab y selecciona `File > New > Terminal`.
+
+Ejecuta los siguientes comandos dentro del contenedor:
 
 ```bash
 cd /workspace/CC-0F4
 pwd
 ls Semana10/
+```
 
-# Pruebas de ingeniería, no resultados experimentales
-python -m unittest discover -s Semana10/tests -t . -p 'test_*.py' -v
+No es necesario reconstruir la imagen Docker únicamente para actualizar los materiales del curso.
 
-# Descargar las seis fuentes originales de QMSum y verificar integridad
+#### 3. Verificación de los datos originales
+
+Los seis archivos originales de QMSum están incluidos en el repositorio.
+
+Comprueba su disponibilidad:
+
+```bash
+ls -lh Semana10/datos/
+```
+
+Verifica su integridad:
+
+```bash
+python -m Semana10.memoria_real --verificar
+```
+
+La verificación debe informar:
+
+- 6 archivos JSONL originales.
+- 95 reuniones.
+- 729 consultas específicas humanas.
+- Hashes SHA-256 de los archivos.
+- Commit de procedencia del conjunto de datos.
+
+Si falta alguno de los archivos, ejecuta:
+
+```bash
 python -m Semana10.memoria_real --preparar
 python -m Semana10.memoria_real --verificar
+```
 
-# Evaluación real: primero validación y luego prueba
+La preparación descarga únicamente los archivos faltantes desde la fuente original de QMSum y verifica los archivos existentes.
+
+Si un archivo existe, pero su contenido ha sido modificado, el programa rechazará su utilización. Conserva una copia del archivo afectado fuera del directorio de datos antes de retirarlo y ejecuta nuevamente la preparación.
+
+No desactives las comprobaciones de integridad ni sustituyas QMSum por datos sintéticos.
+
+Una vez verificados los datos, la experimentación puede realizarse sin conexión a Internet.
+
+#### 4. Pruebas unitarias
+
+Desde la raíz del repositorio, dentro del contenedor:
+
+```bash
+python -m unittest discover -s Semana10/tests -t . -p 'test_*.py' -v
+```
+
+Las pruebas unitarias deben finalizar con `OK`.
+
+Estas pruebas verifican propiedades de ingeniería del sistema, como la persistencia, la integridad de los datos y el comportamiento de las operaciones de memoria.
+
+No constituyen resultados experimentales sobre QMSum.
+
+#### 5. Ejecución del cuaderno y laboratorio
+
+Desde el explorador de JupyterLab, abre:
+
+- `Semana10/Cuaderno10-CC-0F4.ipynb`.
+- `Semana10/Laboratorio10-CC-0F4.ipynb`.
+
+Ejecuta las celdas en orden.
+
+El laboratorio es autónomo respecto del cuaderno, pero ambos requieren los seis archivos originales previamente verificados.
+
+Si JupyterLab muestra una versión anterior, conserva por separado los cambios personales, cierra la pestaña, actualiza el explorador y vuelve a abrir el archivo.
+
+#### 6. Evaluación experimental
+
+Desde el terminal de JupyterLab:
+
+```bash
+cd /workspace/CC-0F4
+
+# Evaluación sobre la partición de validación
 python -m Semana10.memoria_real --evaluar val
+
+# Evaluación sobre la partición de prueba
 python -m Semana10.memoria_real --evaluar test
 ```
 
-Las pruebas unitarias deben terminar en `OK`; en el entorno de preparación pasaron 12 pruebas. **No hay resultados de QMSum pregrabados**. Si falla la descarga, no se reemplaza QMSum por datos sintéticos. Revisa los resultados reales en `Semana10/resultados/` después de ejecutar.
+La capacidad predeterminada de memoria es de 48 turnos.
 
-Abre luego desde el explorador de JupyterLab:
+Las modificaciones de capacidad deben explorarse únicamente sobre las particiones de entrenamiento o validación. La evaluación de prueba utiliza la configuración establecida de 48 turnos.
 
-- `Semana10/Cuaderno10-CC-0F4.ipynb` (teoría).
-- `Semana10/Laboratorio10-CC-0F4.ipynb` (laboratorio).
+Los resultados deben obtenerse mediante la ejecución real de los algoritmos sobre los datos originales.
 
-El laboratorio es autónomo respecto del cuaderno, pero requiere los seis archivos originales. Si JupyterLab sigue mostrando una versión antigua, cierra su pestaña **sin sobrescribir el archivo actualizado**, refresca el explorador y vuelve a abrir.
-No necesitas reconstruir la imagen Docker mientras el volumen de Windows ya esté montado en `/workspace/CC-0F4`.
+Los resultados de ejecuciones anteriores no sustituyen la experimentación propia.
 
-Para comprobar el contenido en Docker:
+#### 7. Archivos de datos y resultados
+
+| Archivo | Descripción |
+|---|---|
+| `datos/Academic_train.jsonl` | Reuniones académicas de entrenamiento. |
+| `datos/Academic_val.jsonl` | Reuniones académicas de validación. |
+| `datos/Academic_test.jsonl` | Reuniones académicas de prueba. |
+| `datos/Committee_train.jsonl` | Reuniones de comités de entrenamiento. |
+| `datos/Committee_val.jsonl` | Reuniones de comités de validación. |
+| `datos/Committee_test.jsonl` | Reuniones de comités de prueba. |
+| `datos/qmsum_episodic.sqlite3` | Base de datos de memoria episódica persistente. |
+| `resultados/qmsum_val_resumen.json` | Resumen de la evaluación de validación. |
+| `resultados/qmsum_test_resumen.json` | Resumen de la evaluación de prueba. |
+| `resultados/qmsum_*_por_consulta.jsonl` | Trazabilidad de resultados por consulta. |
+
+Los seis archivos originales JSONL no deben modificarse.
+
+La base de datos SQLite se genera localmente durante la experimentación. No necesita descargarse ni publicarse en GitHub.
+
+El archivo `.gitignore` de la raíz del repositorio excluye la base SQLite y sus archivos auxiliares.
+
+#### 8. Mantenimiento del entorno
+
+Para eliminar exclusivamente cachés regenerables:
 
 ```bash
-python -c "import json,pathlib; n=json.loads(pathlib.Path('Semana10/Cuaderno10-CC-0F4.ipynb').read_text(encoding='utf-8')); print('Celdas:',len(n['cells']),'Dataset:',n['metadata']['cc0f4']['data'])"
+python scripts/limpiar_caches.py
 ```
 
-Debe indicar 29 celdas y `QMSum Academic/Committee original, train/val/test`.
-
-#### Limpieza y preparación de Git
-
-Después de guardar los notebooks puedes borrar **solo cachés regenerables** con
-la herramienta ya instalada en la Semana 9:
+Después de revisar los archivos identificados:
 
 ```bash
-python scripts/limpiar_caches.py           # vista previa
-python scripts/limpiar_caches.py --apply   # eliminación segura
+python scripts/limpiar_caches.py --apply
 ```
 
-No utilices `make clean` si quieres conservar `.build`, que puede contener notebooks ejecutados. El limpiador preserva datos, resultados, SQLite, notebooks y modelos.
+El limpiador conserva los datos, resultados, bases SQLite, notebooks y modelos.
 
-**No subas todavía la Semana 10**: primero ejecuta los tests y las evaluaciones en Docker y revisa los resultados. Para preparar un commit selectivo desde Git Bash, usa `git status --short -- Semana10/` y `git diff --cached --name-only`, **no uses `git add .`, `git clean -fd` ni `git reset --hard`**, porque otras semanas tienen trabajo local pendiente. No añadas los seis JSONL originales ni la base SQLite.
+No utilices `make clean` si deseas conservar `.build`, que puede contener notebooks ejecutados.
 
-#### Archivos generados
+Evita ejecutar `git add .`, `git clean -fd` o `git reset --hard` cuando existan modificaciones pendientes en otras semanas.
 
-- `datos/{Academic,Committee}_{train,val,test}.jsonl`: archivos reales originales, no subirlos como código.
-- `datos/qmsum_episodic.sqlite3`: SQLite persistente, creado al evaluar.
-- `resultados/qmsum_val_resumen.json`, `qmsum_test_resumen.json`: resultados reales, **solo después de ejecutar**.
-- `resultados/qmsum_*_por_consulta.jsonl`: trazabilidad por consulta.
+#### 9. Conceptos desarrollados
 
-`.gitignore` de la semana excluye únicamente grandes fuentes originales y la base SQLite. No se incluyen puntuaciones experimentales prefabricadas.
+- Estado transitorio de un agente.
+- Memoria de trabajo.
+- Memoria episódica persistente.
+- Representación de episodios.
+- Persistencia mediante SQLite.
+- Idempotencia y conflictos de escritura.
+- Recuperación léxica mediante BM25.
+- Presupuesto de memoria.
+- Recencia frente a vigencia de la información.
+- Recuperación de evidencia.
+- Contratos de integridad.
+- Métricas Recall y AnyHit.
+- Análisis de errores recuperativos.
+- Reproducibilidad experimental.
 
-#### Mejoras didácticas integradas
+#### 10. Limitaciones experimentales
 
-Se trabajan las ideas de conflicto de escritura, persistencia idempotente, diferencia entre recencia y vigencia, abstención no verificable sin negativos, contratos de integridad y errores recuperativos observados en reuniones reales. No se convierten resúmenes de incidencias de software en un segundo benchmark.
+Las anotaciones humanas de QMSum no constituyen juicios exhaustivos de relevancia.
 
+La partición oficial de prueba es pública y no corresponde a un conjunto de evaluación oculto.
 
+La recuperación léxica mediante BM25 no equivale a recuperación semántica neuronal.
+
+Los experimentos no evalúan la vigencia factual de la información ni la calidad de las respuestas generadas por agentes basados en LLM.
+
+La capacidad de abstención no puede validarse adecuadamente sin ejemplos negativos apropiados.
+
+#### 11. Fuente y procedencia
+
+- Repositorio original: https://github.com/Yale-LILY/QMSum
+- Commit de referencia: `83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e`.
+- Dominios: Academic y Committee.
+- Particiones: train, val y test.
+
+Se debe conservar la atribución a QMSum y a las fuentes originales de las transcripciones, respetando sus respectivas condiciones de utilización.
