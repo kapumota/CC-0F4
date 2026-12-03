@@ -62,7 +62,7 @@ consulta -> clasificar tipo
                   `-- incierto -> recuperar en índice general
 ```
 
-##### 3.3 Parallelization
+##### 3.3 Paralelización
 
 Ejecuta operaciones independientes en paralelo y agrega resultados. Dos estrategias comunes son *sectioning*, que divide una tarea en partes no superpuestas, y *voting*, que obtiene varias estimaciones. La reducción de latencia no es automática: la agregación, los límites de concurrencia y la lentitud de la rama más lenta pueden anularla. No debe paralelizarse una operación que depende del resultado de otra.
 
