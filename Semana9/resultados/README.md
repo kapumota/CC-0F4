@@ -1,4 +1,4 @@
-### Resultados de Semana 9: sin cifras precargadas
+### Resultados de la Semana 9: sin cifras precargadas
 
 Antes de usar cualquier gráfico o métrica, ejecutar la preparación del SQuAD 1.1 dev completo y el benchmark offline. El programa produce `runs.csv`, `traces.jsonl` y `summary.json` con tamaños de partición, SHA256 de datos, umbral elegido **solo en calibración** y métricas de **evaluación**.
 
