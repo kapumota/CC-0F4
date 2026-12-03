@@ -1,7 +1,6 @@
 """Contratos mínimos de coordinación y pizarra inmutable por pregunta.
 
-Estas funciones permiten pruebas controladas de fallos de ingeniería.
-No constituyen un segundo dataset experimental.
+Estas funciones permiten pruebas controladas de fallos de ingeniería. No constituyen un segundo dataset experimental.
 """
 from __future__ import annotations
 
