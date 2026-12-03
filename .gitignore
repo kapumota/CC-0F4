@@ -63,23 +63,26 @@ Thumbs.db
 # Entorno y artefactos locales de CC-0F4
 .ccf04/
 .build/
-# Datos reproducibles descargados para las semanas 10 y 11.
+
+# Semana 10: bases de datos generadas localmente
 /Semana10/datos/*.sqlite3
 /Semana10/datos/*.sqlite3-journal
 /Semana10/datos/*.sqlite3-wal
 /Semana10/datos/*.sqlite3-shm
-/Semana10/datos/*.jsonl -text
+/Semana10/datos/*.download
+
+# Semana 11: archivos temporales
 /Semana11/datos/*.part
 /Semana11/datos/*.tmp
-/Semana11/datos/hotpot_dev_distractor_v1.json -tex
-
 /Semana11/datos/importacion/
+
+# Semana 12: datos descargados y archivos temporales
 /Semana12/datos/dev-v1.1.json
 /Semana12/datos/importacion/
 /Semana12/datos/*.tmp
 /Semana12/datos/*.part
 
-# Datos descargados para la Semana 13
+# Semana 13: datos descargados y archivos temporales
 /Semana13/datos/hotpot_dev_distractor_v1.json
 /Semana13/datos/*.part
 /Semana13/datos/*.tmp
