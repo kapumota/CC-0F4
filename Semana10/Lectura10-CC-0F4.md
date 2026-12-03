@@ -46,7 +46,8 @@ $$
 **Recuperación episódica:**
 
 $$
-R_K(q,M)=\operatorname{topK}_{i\in M}\operatorname{BM25}(q,\operatorname{turno}_i).
+R_K(q,M)=\mathrm{topK}_{i\in M}\,
+\mathrm{BM25}(q,\mathrm{turno}_i).
 $$
 
 BM25 es una puntuación léxica basada en frecuencias de términos, longitud del documento e inverso de frecuencia documental; no representa semántica mediante embeddings. Ambos métodos ofrecen hasta 48 turnos, pero uno privilegia **posición reciente** y el otro **coincidencia léxica**. Ninguno garantiza encontrar toda la información relevante.
