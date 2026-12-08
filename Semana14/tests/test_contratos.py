@@ -1,7 +1,7 @@
 """Pruebas de contrato del CODIGO. No son datos del curso ni evidencia experimental.
 
-Los vectores de este archivo son construidos a mano solo para comprobar formulas de ranking;
-Cuaderno14 y Laboratorio14 nunca los usan.
+Los vectores de este archivo son construidos a mano solo para comprobar formulas de ranking.
+El cuaderno 14 y  el Laboratorio 14 nunca los usan.
 """
 import ast
 import json
