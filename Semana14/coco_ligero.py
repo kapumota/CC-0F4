@@ -1,6 +1,6 @@
 """Semana14: experimento OpenCLIP real con subconjunto reproducible de COCO val2017.
 
-No modifica el benchmark completo de coco_real.py. No genera datos sintéticos.
+No modifica el benchmark completo de coco_real.py. No genera datos sintéticos como ejemplo.
 """
 from __future__ import annotations
 
