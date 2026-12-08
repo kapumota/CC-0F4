@@ -1,7 +1,6 @@
 import unittest
 from Semana14 import coco_ligero as cl
 
-
 class TestModoLigero(unittest.TestCase):
     def setUp(self):
         self.info = {'images': [{'id': i, 'file_name': f'{i:012}.jpg'} for i in range(5000)],
