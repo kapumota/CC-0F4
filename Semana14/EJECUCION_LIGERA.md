@@ -124,7 +124,7 @@ Archivos esperados:
 
 El directorio correspondiente a GPU es `Semana14/resultados/ligero/n48_c5/cuda/`. La caché CPU y la caché GPU son independientes. `--recalcular` fuerza una inferencia nueva; omitirlo permite utilizar una caché válida si existe.
 
-#### Abrir el cuaderno y el laboratorio
+#### Abrir el cuaderno y el laboratorio dado
 
 En JupyterLab, abre primero `Semana14/Cuaderno14-CC-0F4.ipynb` y luego `Semana14/Laboratorio14-CC-0F4.ipynb`. Selecciona el kernel Python del contenedor. Ambos leen por defecto `resultados/ligero/n48_c5/cpu/`; no recalculan el benchmark por sí solos. Si los archivos no existen, las métricas reales no se deben reemplazar por resultados inventados.
 
