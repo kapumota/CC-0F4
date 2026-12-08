@@ -1,4 +1,4 @@
-### Semana 14. Ejecución estudiantil ligera (CPU o GPU)
+### Semana 14: Ejecución ligera (CPU o GPU)
 
 Esta modalidad es la **recomendada para el laboratorio**. Usa el mismo OpenCLIP ViT-B/32, captions humanas originales y métricas del programa principal, pero con **48 imágenes reales** (240 captions si están todas disponibles). No descarga `val2017.zip` completo. Descarga el JSON de captions desde una copia de las anotaciones oficiales y únicamente los JPG seleccionados desde el servidor de COCO.
 
