@@ -1,4 +1,4 @@
-"""CC-0F4 Semana 14. Recuperacion texto-imagen con OpenCLIP sobre MS COCO val2017 (oficial).
+""" Recuperacion texto-imagen con OpenCLIP sobre MS COCO val2017 (oficial).
 
   * 5.000 imagenes y todas sus captions humanas (alrededor de 25.000).
   * Positivos definidos por image_id, nunca por similitud de texto.
