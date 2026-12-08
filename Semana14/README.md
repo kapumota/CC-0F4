@@ -21,45 +21,30 @@ Práctica ligera: 48 imágenes originales de **MS COCO val2017** y hasta cinco c
 
 Se evalúan texto a imagen (T2I) e imagen a texto (I2T). Los negativos empatados con el mejor positivo lo preceden en el cálculo de rango (convención pesimista). Se usan bloques de similitud para limitar memoria.
 
-#### Ejecuta la práctica ligera en CPU o GPU
+#### Ejecuta la práctica ligera con el contenedor existente
 
-El curso utiliza el entorno existente de `CC-0F4`; no crees otro entorno ni modifiques el Dockerfile. Todos los comandos Python se ejecutan desde la raíz del repositorio.
-
-**CPU, en el equipo anfitrión:**
-
-```bash
-cd CC-0F4
-make docker-check-cpu
-make docker-run-cpu
-```
-
-**Dentro de JupyterLab**, abre `File > New > Terminal` y ejecuta:
+No crees otra imagen ni otro contenedor si `cc0f4` ya funciona con JupyterLab. Desde **File > New > Terminal** de JupyterLab, ejecuta estas instrucciones en líneas completas:
 
 ```bash
 cd /workspace/CC-0F4
 python -m unittest discover -s Semana14/tests -t . -v
-python -m Semana14.coco_ligero --evaluar --device cpu --imagenes 48 --batch-size 4
+python -m Semana14.coco_ligero --preparar --imagenes 48 --captions-por-imagen 5
+python -m Semana14.coco_ligero --evaluar --device cpu --imagenes 48 --batch-size 4 --recalcular
 ```
 
-Si tu equipo tiene poca memoria, prueba `--imagenes 24 --batch-size 2`. El programa descarga las imágenes originales seleccionadas de COCO y los pesos de OpenCLIP en el primer uso. Consulta `EJECUCION_LIGERA.md` para conocer las fuentes, límites y archivos generados.
+El primer uso descarga las anotaciones, las 48 imágenes originales seleccionadas de COCO y los pesos de OpenCLIP. El programa guarda los resultados en `Semana14/resultados/ligero/n48_c5/cpu/`.
 
-**GPU, en el anfitrión:** cierra primero el contenedor CPU, comprueba CUDA y abre JupyterLab en GPU:
+Si prefieres **Git Bash en Windows con Docker Desktop**, ejecuta los mismos pasos en el contenedor ya existente. Si `cc0f4` está detenido, puedes iniciarlo con `docker start cc0f4`:
 
 ```bash
-cd CC-0F4
-nvidia-smi
-make docker-check-gpu
-make docker-run-gpu
+docker ps -a --filter "name=cc0f4"
+MSYS_NO_PATHCONV=1 docker exec -w /workspace/CC-0F4 cc0f4 python -m Semana14.coco_ligero --preparar --imagenes 48 --captions-por-imagen 5
+MSYS_NO_PATHCONV=1 docker exec -w /workspace/CC-0F4 cc0f4 python -m Semana14.coco_ligero --evaluar --device cpu --imagenes 48 --batch-size 4 --recalcular
 ```
 
-**Dentro del terminal de JupyterLab**, ejecuta:
+Para GPU es necesario que el contenedor haya sido creado con acceso a la GPU. Compruébalo dentro de ese contenedor con `python -c "import torch; print(torch.cuda.is_available())"` y, solo si devuelve `True`, utiliza `--device cuda --batch-size 8 --recalcular`. Una imagen PyTorch compilada con CUDA no garantiza por sí sola acceso a la GPU.
 
-```bash
-cd /workspace/CC-0F4
-python -m Semana14.coco_ligero --evaluar --device cuda --imagenes 48 --batch-size 8 --recalcular
-```
-
-Si utilizas el entorno local existente `.ccf04` en lugar de Docker, ejecuta `make doctor` y sustituye `python` por `.ccf04/bin/python` desde la raíz del repositorio. No vuelvas a crear el entorno si ya existe.
+Si hay poca memoria, puedes usar `--imagenes 24 --batch-size 2`, pero debes ajustar el tamaño y la ruta del conjunto en ambos cuadernos. No compares directamente las métricas de galerías con tamaños diferentes. Para comprobaciones, fuentes y limitaciones, consulta [EJECUCION_LIGERA.md](EJECUCION_LIGERA.md).
 
 #### Abre los cuadernos
 

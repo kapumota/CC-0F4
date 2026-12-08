@@ -160,49 +160,8 @@ Si necesitas un paquete descargable para una clase sin conexión, prepara un arc
 
 El código de COCO completo en `coco_real.py` se conserva y no se reemplaza por el modo reducido. La interfaz canónica de 5.000 imágenes puede ser requerida por la Semana 15: **no se deben tratar los resultados `n48_c5` como equivalentes** sin adaptar explícitamente sus lectores y declarar las diferencias en la evaluación. Una prueba unitaria correcta no certifica que los pesos se hayan descargado ni que la inferencia real se haya completado.
 
-#### Normalización de nombres y solución de descarga HTTPS
+#### Problemas de descarga HTTPS
 
-El generador usa el archivo `negativos_dificiles_t2i.csv`, pero versiones anteriores de las pruebas y cuadernos nombraban `negativos_duros_t2i.csv` o columnas `negativo_duro_*`. La revisión unifica **identificadores de programación** con la grafía sin tilde `dificil`, y emplea **negativo difícil** en la prosa. No reemplaces indiscriminadamente palabras en otros módulos del curso.
+La práctica ligera utiliza imágenes reales de COCO y una ruta HTTPS de Amazon S3 para obtener los JPG seleccionados: `https://s3.amazonaws.com/images.cocodataset.org/val2017/`. Si la descarga falla, comprueba la conectividad y la validación del certificado dentro del contenedor. No desactives la verificación TLS ni sustituyas los datos reales por imágenes sintéticas.
 
-Para aplicar la reparación proporcionada, sube `reparar_semana14.py` a `Semana14/` en JupyterLab. Ejecuta **desde la raíz del repositorio**, usando líneas completas:
-
-```bash
-cd /workspace/CC-0F4
-python Semana14/reparar_semana14.py
-python Semana14/reparar_semana14.py --probar-s3
-```
-
-El dominio oficial `https://images.cocodataset.org` puede presentar un certificado que no corresponde al nombre solicitado (`Hostname mismatch`). Se comprobó que la ruta de Google Cloud Storage propuesta anteriormente responde **404** en el entorno de la prueba. Por tanto, **no utilices** `--usar-gcs` ni `--probar-gcs` del script anterior.
-
-La alternativa a comprobar es:
-
-```text
-https://s3.amazonaws.com/images.cocodataset.org/val2017/
-```
-
-Se trata de la ruta HTTPS de Amazon S3 utilizada en otras implementaciones para acceder a objetos de COCO. El nuevo script prueba primero la descarga de una muestra JPEG y la verificación normal del certificado. **No se puede asegurar que esté accesible en todas las redes.**
-
-**Solo cuando `--probar-s3` termine correctamente**, aplica la reparación y cambia la URL:
-
-```bash
-python Semana14/reparar_semana14.py --aplicar --usar-s3
-python -m unittest discover -s Semana14/tests -t . -v
-```
-
-En caso de error de la prueba S3, puedes corregir solamente los identificadores y la documentación:
-
-```bash
-python Semana14/reparar_semana14.py --aplicar
-```
-
-Pero las imágenes seguirán sin descargarse hasta resolver la red o proporcionar los JPG originales previamente obtenidos y verificados. El script **no** desactiva TLS, no sustituye imágenes por datos sintéticos y no informa de una ejecución empírica que no haya ocurrido.
-
-Una vez resuelto el acceso HTTPS, descarga y evalúa usando comandos **de una sola línea**, sin escribir el `$` del prompt:
-
-```bash
-python -m Semana14.coco_ligero --preparar --imagenes 48 --captions-por-imagen 5
-python -m Semana14.coco_ligero --evaluar --device cpu --imagenes 48 --batch-size 4 --recalcular
-```
-
-Si el programa ya guardó las anotaciones antes del fallo TLS, las reutiliza. Una descarga incompleta no equivale a un dataset validado. En caso de errores de red o certificados persistentes, identifica el proxy y los certificados del sistema, o realiza la descarga desde un entorno confiable, conservando los mismos identificadores de archivo. No desactives SSL ni cambies a un subconjunto diferente sin declararlo.
-
+El comando `--preparar` puede repetirse; los archivos completos ya descargados se reutilizan. Ejecuta después `--evaluar` y verifica que el resumen indique 48 imágenes, 240 captions y el dispositivo empleado. Los resultados de la galería reducida no equivalen al benchmark COCO 5K.

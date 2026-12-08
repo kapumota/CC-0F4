@@ -81,7 +81,7 @@ Aprendizaje contrastivo, dual encoders, CLIP, OpenCLIP, embeddings texto-imagen,
 | 11 | Sistemas multiagente, supervisor-worker, handoffs, blackboard, trazas | **E4** |
 | 12 | Optimización, prompt, contexto, retrieval, tools, test-time compute, SFT, LoRA, QLoRA | - |
 | [13](Semana13/) | Evaluación de agentes, graders, LLM-as-Judge, pass@k, pass^k | - |
-| 14 | Aprendizaje contrastivo, CLIP, OpenCLIP, recuperación multimodal | **E5** |
+| [14](Semana14/) | Aprendizaje contrastivo, CLIP, OpenCLIP, recuperación multimodal | **E5** |
 | 15 | Multimodal RAG, generación grounded, integración, demostraciones | - |
 | 16 | Proyecto final | - |
 
