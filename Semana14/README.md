@@ -21,7 +21,7 @@ Práctica ligera: 48 imágenes originales de **MS COCO val2017** y hasta cinco c
 
 Se evalúan texto a imagen (T2I) e imagen a texto (I2T). Los negativos empatados con el mejor positivo lo preceden en el cálculo de rango (convención pesimista). Se usan bloques de similitud para limitar memoria.
 
-#### Ejecuta la práctica ligera con el contenedor existente
+#### Ejecuta el experimento ligero con el contenedor existente
 
 No crees otra imagen ni otro contenedor si `cc0f4` ya funciona con JupyterLab. Desde **File > New > Terminal** de JupyterLab, ejecuta estas instrucciones en líneas completas:
 
