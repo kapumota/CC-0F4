@@ -189,7 +189,7 @@ def ranks_t2i(T: np.ndarray, I: np.ndarray, cap_img: np.ndarray, block: int = 51
     return ranks, top1
 
 
-# Busqueda y negativos díficiles (funciones puras, sin torch)
+# Busqueda y negativos difíciles (funciones puras, sin torch)
 
 def top_k_imagenes(q: np.ndarray, I: np.ndarray, k: int = 5):
     """Indices y puntuaciones de las k imagenes mas cercanas a un vector de consulta unitario.
@@ -203,7 +203,7 @@ def top_k_imagenes(q: np.ndarray, I: np.ndarray, k: int = 5):
 
 
 def margenes_t2i(T: np.ndarray, I: np.ndarray, cap_img: np.ndarray, block: int = 512) -> dict:
-    """Para cada caption: puntuacion del positivo, mejor negativo (negativo duro) y margen.
+    """Para cada caption: puntuacion del positivo, mejor negativo (negativo difícil) y margen.
 
     margen = s(positivo) - s(mejor negativo). Con la regla pesimista de empates, la consulta falla
     (rango > 1) si y solo si margen <= 0. Un margen cercano a 0 indica un acierto fragil.
@@ -221,7 +221,7 @@ def margenes_t2i(T: np.ndarray, I: np.ndarray, cap_img: np.ndarray, block: int =
         neg[filas, propio] = -np.inf
         dur_idx[c0:c0 + block] = neg.argmax(axis=1)
         dur_score[c0:c0 + block] = neg[filas, dur_idx[c0:c0 + block]]
-    return {"positivo": pos, "negativo_duro_idx": dur_idx, "negativo_duro": dur_score,
+    return {"positivo": pos, "negativo_dificil_idx": dur_idx, "negativo_dificil": dur_score,
             "margen": (pos - dur_score).astype(np.float32)}
 
 
@@ -406,13 +406,13 @@ def analyze(corpus: dict, I: np.ndarray, T: np.ndarray, cache_hit: bool = False,
     allr.to_csv(RES / "ranks_por_consulta.csv", index=False)
     mg = margenes_t2i(T, I, cap_img)
     primeras = {i: " | ".join(corpus["texts"][int(corpus["starts"][i]):int(corpus["starts"][i]) + 2])
-                for i in np.unique(mg["negativo_duro_idx"])}
+                for i in np.unique(mg["negativo_dificil_idx"])}
     hard = pd.DataFrame({"caption_id": corpus["caption_ids"], "query": corpus["texts"],
-                         "image_id": ids[cap_img], "negativo_duro_image_id": ids[mg["negativo_duro_idx"]],
-                         "score_positivo": mg["positivo"], "score_negativo_duro": mg["negativo_duro"],
+                         "image_id": ids[cap_img], "negativo_dificil_image_id": ids[mg["negativo_dificil_idx"]],
+                         "score_positivo": mg["positivo"], "score_negativo_dificil": mg["negativo_dificil"],
                          "margen": mg["margen"], "rank": rt,
-                         "captions_negativo_duro": [primeras[i] for i in mg["negativo_duro_idx"]]})
-    hard["coco_url_negativo_duro"] = hard["negativo_duro_image_id"].map(urls_por_id(corpus))
+                         "captions_negativo_dificil": [primeras[i] for i in mg["negativo_dificil_idx"]]})
+    hard["coco_url_negativo_dificil"] = hard["negativo_dificil_image_id"].map(urls_por_id(corpus))
     hard.sort_values("margen").to_csv(RES / "negativos_dificiles_t2i.csv", index=False)
     err = allr[allr["rank"] > 1].sort_values(["direction", "rank"], ascending=[True, False])
     err.groupby("direction").head(500).to_csv(RES / "errores_recuperacion.csv", index=False)

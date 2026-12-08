@@ -1,0 +1,289 @@
+direction,query_index,image_id,caption_id,query,rank,top1_text,top1_image_id,coco_url
+image_to_text,0,5992,,,1,sheep standing around next to a brick wall,5992,http://images.cocodataset.org/val2017/000000005992.jpg
+image_to_text,1,7574,,,1,a kitchen filled with assorted items like a bottle of dish soap,7574,http://images.cocodataset.org/val2017/000000007574.jpg
+image_to_text,2,26564,,,1,An office desk with a row of books and a desktop computer and laptop computer on the desk.,26564,http://images.cocodataset.org/val2017/000000026564.jpg
+image_to_text,3,30213,,,1,"The picture shows the interior of a kitchen, with vintage refrigerator, stove, and other appliances.",30213,http://images.cocodataset.org/val2017/000000030213.jpg
+image_to_text,4,43737,,,1,A grandfather clock marks an elegant starting position for visiting shops.,43737,http://images.cocodataset.org/val2017/000000043737.jpg
+image_to_text,5,44877,,,1,Two people are in a wheelchair and only one of them is holding a racket.,44877,http://images.cocodataset.org/val2017/000000044877.jpg
+image_to_text,6,61268,,,1,A train carrying freight containers is on the tracks.,61268,http://images.cocodataset.org/val2017/000000061268.jpg
+image_to_text,7,65074,,,1,an unmade bed next to a sunny window,65074,http://images.cocodataset.org/val2017/000000065074.jpg
+image_to_text,8,91779,,,1,Three hotdogs are prepared and loaded in different ways.,91779,http://images.cocodataset.org/val2017/000000091779.jpg
+image_to_text,9,93261,,,1,A man in blue shorts putting together a blue and purple kite on a blue towel at the beach.,93261,http://images.cocodataset.org/val2017/000000093261.jpg
+image_to_text,10,106266,,,1,"A plate of meat, vegetable and fruit is has been cooked on a grill.",106266,http://images.cocodataset.org/val2017/000000106266.jpg
+image_to_text,11,109798,,,1,three different donuts one is pink one is brown and one has white sprinkles,109798,http://images.cocodataset.org/val2017/000000109798.jpg
+image_to_text,12,133087,,,1,a street corner in a town all bright from lights,133087,http://images.cocodataset.org/val2017/000000133087.jpg
+image_to_text,13,166521,,,1,A tv on a tv stand in a room at Christmas time,166521,http://images.cocodataset.org/val2017/000000166521.jpg
+image_to_text,14,172935,,,7,A black and white photo of a man doing a trick on his skateboard.,431848,http://images.cocodataset.org/val2017/000000172935.jpg
+image_to_text,15,179141,,,1,Four people at a wooden table sitting around a box of pizza.,179141,http://images.cocodataset.org/val2017/000000179141.jpg
+image_to_text,16,195842,,,1,A woman in a messy living room playing the Wii.,195842,http://images.cocodataset.org/val2017/000000195842.jpg
+image_to_text,17,203294,,,1,a bus with a kitty face on the front of it,203294,http://images.cocodataset.org/val2017/000000203294.jpg
+image_to_text,18,206135,,,1,Four cows stand in the parking lot of a church.,206135,http://images.cocodataset.org/val2017/000000206135.jpg
+image_to_text,19,213605,,,2,two public transit buses on a city street,568439,http://images.cocodataset.org/val2017/000000213605.jpg
+image_to_text,20,219271,,,1,A tow truck pulls a large crate down a mountain pass as crowds watch.,219271,http://images.cocodataset.org/val2017/000000219271.jpg
+image_to_text,21,242934,,,1,A black leather sofa in a large living room.,242934,http://images.cocodataset.org/val2017/000000242934.jpg
+image_to_text,22,262440,,,1,A large whirlpool tub in the corner of a tiled bathroom,262440,http://images.cocodataset.org/val2017/000000262440.jpg
+image_to_text,23,294695,,,1,People on a beach with a colored windsock and American flag colored windsocks.,294695,http://images.cocodataset.org/val2017/000000294695.jpg
+image_to_text,24,313034,,,1,A man in a green shirt stands by a girl holding a piece of cake on a plate.,313034,http://images.cocodataset.org/val2017/000000313034.jpg
+image_to_text,25,326174,,,1,A group of people are taking surfing lessons.,326174,http://images.cocodataset.org/val2017/000000326174.jpg
+image_to_text,26,329323,,,1,A crowd of people gather around the unwrapping of an item.,329323,http://images.cocodataset.org/val2017/000000329323.jpg
+image_to_text,27,345361,,,1,Four children sit eating birthday cake at a picnic table.,345361,http://images.cocodataset.org/val2017/000000345361.jpg
+image_to_text,28,353051,,,1,a woman with green hair is standing near a horse,353051,http://images.cocodataset.org/val2017/000000353051.jpg
+image_to_text,29,372718,,,1,A vase with some water and dead flowers in it.,372718,http://images.cocodataset.org/val2017/000000372718.jpg
+image_to_text,30,396200,,,1,Two skate boarders are performing on a city sidewalk.,396200,http://images.cocodataset.org/val2017/000000396200.jpg
+image_to_text,31,421757,,,1,Two white boats travel on a wooded waterway.,421757,http://images.cocodataset.org/val2017/000000421757.jpg
+image_to_text,32,431848,,,1,A black and white photo of a man doing a trick on his skateboard.,431848,http://images.cocodataset.org/val2017/000000431848.jpg
+image_to_text,33,433243,,,1,Giraffe and a zebra standing side by side,433243,http://images.cocodataset.org/val2017/000000433243.jpg
+image_to_text,34,437205,,,1,a close up of a child holding a banana,437205,http://images.cocodataset.org/val2017/000000437205.jpg
+image_to_text,35,447200,,,1,a black and white dog and a brown and white dog both on leashes,447200,http://images.cocodataset.org/val2017/000000447200.jpg
+image_to_text,36,448448,,,1,"Giraffes love the tender, young leaves on trees.",448448,http://images.cocodataset.org/val2017/000000448448.jpg
+image_to_text,37,456559,,,1,"A picture of a man wearing a suit, hat, and sunglasses.",456559,http://images.cocodataset.org/val2017/000000456559.jpg
+image_to_text,38,465430,,,1,a couple of sandwiches are on a pan,465430,http://images.cocodataset.org/val2017/000000465430.jpg
+image_to_text,39,475678,,,1,Three rows of luggage of various color and size.,475678,http://images.cocodataset.org/val2017/000000475678.jpg
+image_to_text,40,481573,,,1,Boy standing on a skate board as seen from under the board.,481573,http://images.cocodataset.org/val2017/000000481573.jpg
+image_to_text,41,494427,,,1,A dell inspiron laptop is sitting on a desk..,494427,http://images.cocodataset.org/val2017/000000494427.jpg
+image_to_text,42,522889,,,1,Venus Williams is swinging at the tennis ball at the game.,522889,http://images.cocodataset.org/val2017/000000522889.jpg
+image_to_text,43,527695,,,1,A white tray of broccoli on a table.,527695,http://images.cocodataset.org/val2017/000000527695.jpg
+image_to_text,44,534605,,,1,Three men standing around their motorcycles in a parking lot.,534605,http://images.cocodataset.org/val2017/000000534605.jpg
+image_to_text,45,554595,,,1,A man laying on top of a sandy beach laying next to a surfboard.,554595,http://images.cocodataset.org/val2017/000000554595.jpg
+image_to_text,46,568439,,,1,A man walking down a street past a double decker bus.,568439,http://images.cocodataset.org/val2017/000000568439.jpg
+image_to_text,47,574297,,,1,The jockey is riding a horse on the beaten path.,574297,http://images.cocodataset.org/val2017/000000574297.jpg
+text_to_image,0,5992,459240,A small group of sheep standing together next to a building.,1,,5992,http://images.cocodataset.org/val2017/000000005992.jpg
+text_to_image,1,5992,459621,Group of sheep standing next to a brick building.,1,,5992,http://images.cocodataset.org/val2017/000000005992.jpg
+text_to_image,2,5992,460752,sheep standing around next to a brick wall,1,,5992,http://images.cocodataset.org/val2017/000000005992.jpg
+text_to_image,3,5992,461058,A herd of sheep standing on top of a green grass covered yard.,1,,5992,http://images.cocodataset.org/val2017/000000005992.jpg
+text_to_image,4,5992,821745,A group of shaggy haired sheep standing beside a building.,1,,5992,http://images.cocodataset.org/val2017/000000005992.jpg
+text_to_image,5,7574,667815,A kitchen with a very messy counter space.,1,,7574,http://images.cocodataset.org/val2017/000000007574.jpg
+text_to_image,6,7574,667923,A kitchen that has black counters and wooden cabinets.,1,,7574,http://images.cocodataset.org/val2017/000000007574.jpg
+text_to_image,7,7574,670002,A metallic refrigerator freezer sitting inside of a kitchen.,1,,7574,http://images.cocodataset.org/val2017/000000007574.jpg
+text_to_image,8,7574,670887,a kitchen filled with assorted items like a bottle of dish soap,1,,7574,http://images.cocodataset.org/val2017/000000007574.jpg
+text_to_image,9,7574,673485,"A kitchen with two sinks, a counter, detergent, a stove and a refrigerator in it.",1,,7574,http://images.cocodataset.org/val2017/000000007574.jpg
+text_to_image,10,26564,61967,An office desk with a row of books and a desktop computer and laptop computer on the desk.,1,,26564,http://images.cocodataset.org/val2017/000000026564.jpg
+text_to_image,11,26564,63593,A desktop computer next to a laptop computer.,1,,26564,http://images.cocodataset.org/val2017/000000026564.jpg
+text_to_image,12,26564,63953,a desk with a laptop some keyboards and some books,1,,26564,http://images.cocodataset.org/val2017/000000026564.jpg
+text_to_image,13,26564,65387,There is a desktop computer and a laptop sitting on an organize desk in an office .,1,,26564,http://images.cocodataset.org/val2017/000000026564.jpg
+text_to_image,14,26564,66011,"A office desk with a monitor, laptop, and books.",1,,26564,http://images.cocodataset.org/val2017/000000026564.jpg
+text_to_image,15,30213,721939,A kitchen filled with a stove top oven and a refrigerator.,2,,7574,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,16,30213,733435,"The picture shows the interior of a kitchen, with vintage refrigerator, stove, and other appliances.",1,,30213,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,17,30213,734128,Kitchen with many old appliances and many pots and pans.,1,,30213,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,18,30213,735202,The kitchen features an old fashioned center island.,1,,30213,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,19,30213,735898,"A kitchen has an island, icebox, and sink in it.",2,,7574,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,20,43737,98133,A photograph of a sidewalk covered in snow.,1,,43737,http://images.cocodataset.org/val2017/000000043737.jpg
+text_to_image,21,43737,98406,A metal clock tower on a sidewalk in front of a bulding.,1,,43737,http://images.cocodataset.org/val2017/000000043737.jpg
+text_to_image,22,43737,106101,A snow covered  city street lined with small shops,1,,43737,http://images.cocodataset.org/val2017/000000043737.jpg
+text_to_image,23,43737,110415,A grandfather clock marks an elegant starting position for visiting shops.,1,,43737,http://images.cocodataset.org/val2017/000000043737.jpg
+text_to_image,24,43737,111438,Regular small town street after it has snowed.,1,,43737,http://images.cocodataset.org/val2017/000000043737.jpg
+text_to_image,25,44877,128843,a person in a wheel chair swinging a tennis racket,1,,44877,http://images.cocodataset.org/val2017/000000044877.jpg
+text_to_image,26,44877,130529,There is a lady in a wheelchair holding a tennis racket.,1,,44877,http://images.cocodataset.org/val2017/000000044877.jpg
+text_to_image,27,44877,131516,Two people are in a wheelchair and only one of them is holding a racket.,1,,44877,http://images.cocodataset.org/val2017/000000044877.jpg
+text_to_image,28,44877,135689,A woman in a wheelchair holding a tennis racquet.,1,,44877,http://images.cocodataset.org/val2017/000000044877.jpg
+text_to_image,29,44877,140063,A girl sitting in a wheelchair is playing tennis.,1,,44877,http://images.cocodataset.org/val2017/000000044877.jpg
+text_to_image,30,61268,681376,A train going down the track near a city,1,,61268,http://images.cocodataset.org/val2017/000000061268.jpg
+text_to_image,31,61268,681676,a big long train that has some storage containers on it,1,,61268,http://images.cocodataset.org/val2017/000000061268.jpg
+text_to_image,32,61268,682888,"A train passing through a station, in the middle of the day.",1,,61268,http://images.cocodataset.org/val2017/000000061268.jpg
+text_to_image,33,61268,686203,A train carrying freight containers is on the tracks.,1,,61268,http://images.cocodataset.org/val2017/000000061268.jpg
+text_to_image,34,61268,686953,the train is crossing a street in the city,1,,61268,http://images.cocodataset.org/val2017/000000061268.jpg
+text_to_image,35,65074,689721,A view of a bedroom with the bed unmade.,1,,65074,http://images.cocodataset.org/val2017/000000065074.jpg
+text_to_image,36,65074,694107,this is a bed with a blanket on it,1,,65074,http://images.cocodataset.org/val2017/000000065074.jpg
+text_to_image,37,65074,694209,an unmade bed next to a sunny window,1,,65074,http://images.cocodataset.org/val2017/000000065074.jpg
+text_to_image,38,65074,694710,A rumbled bed sits empty as sun shines in the adjacent window.,1,,65074,http://images.cocodataset.org/val2017/000000065074.jpg
+text_to_image,39,65074,696102,A bed covered in blankets and pillows next to a window.,1,,65074,http://images.cocodataset.org/val2017/000000065074.jpg
+text_to_image,40,91779,165593,A display of various hot dogs in serving platters.,1,,91779,http://images.cocodataset.org/val2017/000000091779.jpg
+text_to_image,41,91779,167063,Three sausages covered in various condiments side by side,1,,91779,http://images.cocodataset.org/val2017/000000091779.jpg
+text_to_image,42,91779,170387,Three sausages in buns are covered with various toppings.,1,,91779,http://images.cocodataset.org/val2017/000000091779.jpg
+text_to_image,43,91779,173015,Three hot dogs with different toppings lined up on a tabletop.,1,,91779,http://images.cocodataset.org/val2017/000000091779.jpg
+text_to_image,44,91779,174182,Three hotdogs are prepared and loaded in different ways.,1,,91779,http://images.cocodataset.org/val2017/000000091779.jpg
+text_to_image,45,93261,11819,A man in blue shorts putting together a blue and purple kite on a blue towel at the beach.,1,,93261,http://images.cocodataset.org/val2017/000000093261.jpg
+text_to_image,46,93261,12599,A man prepares to fly his kite on a sandy beach.,1,,93261,http://images.cocodataset.org/val2017/000000093261.jpg
+text_to_image,47,93261,12662,A man fixing a kite on the beach.,1,,93261,http://images.cocodataset.org/val2017/000000093261.jpg
+text_to_image,48,93261,13352,A young man on the beach assembling a kite.,1,,93261,http://images.cocodataset.org/val2017/000000093261.jpg
+text_to_image,49,93261,821421,A man kneels on the beach preparing a kite.,1,,93261,http://images.cocodataset.org/val2017/000000093261.jpg
+text_to_image,50,106266,377511,Steak and crab cakes served with grilled peaches.,1,,106266,http://images.cocodataset.org/val2017/000000106266.jpg
+text_to_image,51,106266,378717,A plate that has been filled with meat and fruit,1,,106266,http://images.cocodataset.org/val2017/000000106266.jpg
+text_to_image,52,106266,381678,A plate of food has potatoes and fruit.,1,,106266,http://images.cocodataset.org/val2017/000000106266.jpg
+text_to_image,53,106266,382509,"A plate of meat, vegetable and fruit is has been cooked on a grill.",1,,106266,http://images.cocodataset.org/val2017/000000106266.jpg
+text_to_image,54,106266,383028,A plate topped with potatoes pan cakes and other foods.,1,,106266,http://images.cocodataset.org/val2017/000000106266.jpg
+text_to_image,55,109798,401752,three different donuts one is pink one is brown and one has white sprinkles,1,,109798,http://images.cocodataset.org/val2017/000000109798.jpg
+text_to_image,56,109798,403486,A table topped with a white plate covered in three donuts.,1,,109798,http://images.cocodataset.org/val2017/000000109798.jpg
+text_to_image,57,109798,408856,A variety of doughnuts sitting on a paper plate.,1,,109798,http://images.cocodataset.org/val2017/000000109798.jpg
+text_to_image,58,109798,410110,Frosted and sprinkled donuts stacked on a paper plate.,1,,109798,http://images.cocodataset.org/val2017/000000109798.jpg
+text_to_image,59,109798,414763,Donuts with frosting and glazed toppings sit on table next to coffee maker,1,,109798,http://images.cocodataset.org/val2017/000000109798.jpg
+text_to_image,60,133087,295045,Night time view of empty streets in commercial district.,1,,133087,http://images.cocodataset.org/val2017/000000133087.jpg
+text_to_image,61,133087,295591,a street corner in a town all bright from lights,1,,133087,http://images.cocodataset.org/val2017/000000133087.jpg
+text_to_image,62,133087,299272,Streetlights and traffic lights light up the night on an empty street.,1,,133087,http://images.cocodataset.org/val2017/000000133087.jpg
+text_to_image,63,133087,301384,Downtown seems is really quiet for the night night,1,,133087,http://images.cocodataset.org/val2017/000000133087.jpg
+text_to_image,64,133087,304621,A traffic light on a open city street.,1,,133087,http://images.cocodataset.org/val2017/000000133087.jpg
+text_to_image,65,166521,475601,A room that has two televisions in it.,1,,166521,http://images.cocodataset.org/val2017/000000166521.jpg
+text_to_image,66,166521,477725,A living room with two televisions decorated for the holiday.,1,,166521,http://images.cocodataset.org/val2017/000000166521.jpg
+text_to_image,67,166521,481322,A tv on a tv stand in a room at Christmas time,1,,166521,http://images.cocodataset.org/val2017/000000166521.jpg
+text_to_image,68,166521,482093,A flat screen television next to an older tube television.,1,,166521,http://images.cocodataset.org/val2017/000000166521.jpg
+text_to_image,69,166521,483455,An old TV and a flat screen TV on a homemade entertainment center.,1,,166521,http://images.cocodataset.org/val2017/000000166521.jpg
+text_to_image,70,172935,292193,A person flying through the air whale riding skis.,1,,172935,http://images.cocodataset.org/val2017/000000172935.jpg
+text_to_image,71,172935,302921,A water skier performing a trick while flying through the air.,1,,172935,http://images.cocodataset.org/val2017/000000172935.jpg
+text_to_image,72,172935,307031,a person flying backwards on skis over water,1,,172935,http://images.cocodataset.org/val2017/000000172935.jpg
+text_to_image,73,172935,308156,A person doing a trick on water ski's while another passes underneath them.,1,,172935,http://images.cocodataset.org/val2017/000000172935.jpg
+text_to_image,74,172935,312638,The person is doing tricks on the water skiing.,1,,172935,http://images.cocodataset.org/val2017/000000172935.jpg
+text_to_image,75,179141,384853,Four people are smiling together over a box of pizza.,1,,179141,http://images.cocodataset.org/val2017/000000179141.jpg
+text_to_image,76,179141,385510,two women and two men smiling over a pizza,1,,179141,http://images.cocodataset.org/val2017/000000179141.jpg
+text_to_image,77,179141,386314,Smiling people indoors posing with a delivery pizza.,1,,179141,http://images.cocodataset.org/val2017/000000179141.jpg
+text_to_image,78,179141,388321,Four people at a wooden table sitting around a box of pizza.,1,,179141,http://images.cocodataset.org/val2017/000000179141.jpg
+text_to_image,79,179141,392050,A group of friends gathered around a box of pizza.,1,,179141,http://images.cocodataset.org/val2017/000000179141.jpg
+text_to_image,80,195842,795949,A person playing the Nintendo Wii in their messy living room,1,,195842,http://images.cocodataset.org/val2017/000000195842.jpg
+text_to_image,81,195842,796903,a room that has a lady with a remote in hand,1,,195842,http://images.cocodataset.org/val2017/000000195842.jpg
+text_to_image,82,195842,797191,A woman in a messy living room playing the Wii.,1,,195842,http://images.cocodataset.org/val2017/000000195842.jpg
+text_to_image,83,195842,798679,a person standing in a living room with a remote control,1,,195842,http://images.cocodataset.org/val2017/000000195842.jpg
+text_to_image,84,195842,805729,a man plays Wii Sports boxing in a very messy living room,1,,195842,http://images.cocodataset.org/val2017/000000195842.jpg
+text_to_image,85,203294,93787,A tour bus with a cats face painted on the front of it,1,,203294,http://images.cocodataset.org/val2017/000000203294.jpg
+text_to_image,86,203294,96814,a bus with a kitty face on the front of it,1,,203294,http://images.cocodataset.org/val2017/000000203294.jpg
+text_to_image,87,203294,96964,People standing next to a bus with a cat face on the front.,1,,203294,http://images.cocodataset.org/val2017/000000203294.jpg
+text_to_image,88,203294,110272,A large bus parked in a parking lot next to a group of women.,1,,203294,http://images.cocodataset.org/val2017/000000203294.jpg
+text_to_image,89,203294,122116,Three women standing near a bus that has the face of a cat painted on the front.,1,,203294,http://images.cocodataset.org/val2017/000000203294.jpg
+text_to_image,90,206135,109351,A herd of cattle sitting in front of a church with a steeple.,1,,206135,http://images.cocodataset.org/val2017/000000206135.jpg
+text_to_image,91,206135,111064,The view of four cows standing in a row from behind,1,,206135,http://images.cocodataset.org/val2017/000000206135.jpg
+text_to_image,92,206135,115039,Four cows stand in the parking lot of a church.,1,,206135,http://images.cocodataset.org/val2017/000000206135.jpg
+text_to_image,93,206135,135823,Four cow rears stand in front of a building with a steeple.,1,,206135,http://images.cocodataset.org/val2017/000000206135.jpg
+text_to_image,94,206135,158965,There are four cows standing on the side of a road,1,,206135,http://images.cocodataset.org/val2017/000000206135.jpg
+text_to_image,95,213605,348998,A bus parked next to a white building with red trimming.,1,,213605,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,96,213605,349100,a bus sits parked next to a building,1,,213605,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,97,213605,349706,A city bus stopped by the side of the road for passengers,1,,213605,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,98,213605,354725,A congested road where different vehicles are running.,2,,219271,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,99,213605,355517,Van drives by a bus sitting at the curb,1,,213605,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,100,219271,424503,Large group of people surrounding a truck on a mountain.,1,,219271,http://images.cocodataset.org/val2017/000000219271.jpg
+text_to_image,101,219271,424572,The black and white photo shows a truck tilting a large cargo crate.,1,,219271,http://images.cocodataset.org/val2017/000000219271.jpg
+text_to_image,102,219271,424788,A tow truck pulls a large crate down a mountain pass as crowds watch.,1,,219271,http://images.cocodataset.org/val2017/000000219271.jpg
+text_to_image,103,219271,426156,old photo of tow truck working while people watch,1,,219271,http://images.cocodataset.org/val2017/000000219271.jpg
+text_to_image,104,219271,427581,A crowd of people walking along a snow covered mountain side.,1,,219271,http://images.cocodataset.org/val2017/000000219271.jpg
+text_to_image,105,242934,757252,A large living room is seen in this image.,1,,242934,http://images.cocodataset.org/val2017/000000242934.jpg
+text_to_image,106,242934,759446,A large living room with a black sectional and a recliner.,1,,242934,http://images.cocodataset.org/val2017/000000242934.jpg
+text_to_image,107,242934,761084,a living room with a big black couch in the middle of it,1,,242934,http://images.cocodataset.org/val2017/000000242934.jpg
+text_to_image,108,242934,763337,Furniture is arranged around a house's living room.,1,,242934,http://images.cocodataset.org/val2017/000000242934.jpg
+text_to_image,109,242934,767657,A black leather sofa in a large living room.,1,,242934,http://images.cocodataset.org/val2017/000000242934.jpg
+text_to_image,110,262440,272485,"A bathroom with a toilet, sink, bath tub, and a small cabinet.",1,,262440,http://images.cocodataset.org/val2017/000000262440.jpg
+text_to_image,111,262440,278989,a bath room with a bath tub a toilet and a sink,1,,262440,http://images.cocodataset.org/val2017/000000262440.jpg
+text_to_image,112,262440,280669,A bathroom with lighting and a toilet and other things.,1,,262440,http://images.cocodataset.org/val2017/000000262440.jpg
+text_to_image,113,262440,281329,A large whirlpool tub in the corner of a tiled bathroom,1,,262440,http://images.cocodataset.org/val2017/000000262440.jpg
+text_to_image,114,262440,819516,A white bathroom with all of the necessities.,1,,262440,http://images.cocodataset.org/val2017/000000262440.jpg
+text_to_image,115,294695,180909,two girls walk off the windy beach while a kite flies overhead,1,,294695,http://images.cocodataset.org/val2017/000000294695.jpg
+text_to_image,116,294695,181884,A couple of beautiful women walking on a beach under a kite.,1,,294695,http://images.cocodataset.org/val2017/000000294695.jpg
+text_to_image,117,294695,182013,There are 2 girls walking on the beach and a kite in the sky.,1,,294695,http://images.cocodataset.org/val2017/000000294695.jpg
+text_to_image,118,294695,183330,People on a beach with a colored windsock and American flag colored windsocks.,1,,294695,http://images.cocodataset.org/val2017/000000294695.jpg
+text_to_image,119,294695,184017,Two women leaving a beach with kites flying in the background.,1,,294695,http://images.cocodataset.org/val2017/000000294695.jpg
+text_to_image,120,313034,471414,A man in a green shirt stands by a girl holding a piece of cake on a plate.,1,,313034,http://images.cocodataset.org/val2017/000000313034.jpg
+text_to_image,121,313034,473001,A woman is talking to a man and holding a plate with a piece of cake.,1,,313034,http://images.cocodataset.org/val2017/000000313034.jpg
+text_to_image,122,313034,475209,A man standing in front of a woman.,1,,313034,http://images.cocodataset.org/val2017/000000313034.jpg
+text_to_image,123,313034,478125,A MAN AND WOMAN ARE LAUGHING TOGETHER,1,,313034,http://images.cocodataset.org/val2017/000000313034.jpg
+text_to_image,124,313034,480105,A man smiling while standing in front of a woman with a piece of cake.,1,,313034,http://images.cocodataset.org/val2017/000000313034.jpg
+text_to_image,125,326174,52670,A group of people are taking surfing lessons.,1,,326174,http://images.cocodataset.org/val2017/000000326174.jpg
+text_to_image,126,326174,53432,"A group of men, women and children walking toward the water with surfboards.",1,,326174,http://images.cocodataset.org/val2017/000000326174.jpg
+text_to_image,127,326174,53510,A mixed age group is going toward the ocean with surfboards.,1,,326174,http://images.cocodataset.org/val2017/000000326174.jpg
+text_to_image,128,326174,54581,A group of surfers are carrying their surf boards into the ocean.,1,,326174,http://images.cocodataset.org/val2017/000000326174.jpg
+text_to_image,129,326174,54860,Several people are getting ready to enter the water for surfing.,1,,326174,http://images.cocodataset.org/val2017/000000326174.jpg
+text_to_image,130,329323,570011,A group of people who are standing together.,1,,329323,http://images.cocodataset.org/val2017/000000329323.jpg
+text_to_image,131,329323,571634,a group of people that are standing up outside,1,,329323,http://images.cocodataset.org/val2017/000000329323.jpg
+text_to_image,132,329323,573575,a group of people are all gathered together outside,1,,329323,http://images.cocodataset.org/val2017/000000329323.jpg
+text_to_image,133,329323,577301,A crowd of people gather around the unwrapping of an item.,1,,329323,http://images.cocodataset.org/val2017/000000329323.jpg
+text_to_image,134,329323,578348,The crowd is looking at something covered in white cloth.,1,,329323,http://images.cocodataset.org/val2017/000000329323.jpg
+text_to_image,135,345361,40382,Four children at an outdoor party wearing festive hats.,1,,345361,http://images.cocodataset.org/val2017/000000345361.jpg
+text_to_image,136,345361,40730,Four children sit eating birthday cake at a picnic table.,1,,345361,http://images.cocodataset.org/val2017/000000345361.jpg
+text_to_image,137,345361,42359,The children are seated outside at the picnic table to eat the birthday party food.,1,,345361,http://images.cocodataset.org/val2017/000000345361.jpg
+text_to_image,138,345361,44783,Children at a birthday party sitting at a picnic table.,1,,345361,http://images.cocodataset.org/val2017/000000345361.jpg
+text_to_image,139,345361,45830,Children gather around the table with party hats on .,1,,345361,http://images.cocodataset.org/val2017/000000345361.jpg
+text_to_image,140,353051,716121,A woman with blue hair standing next to a horse.,1,,353051,http://images.cocodataset.org/val2017/000000353051.jpg
+text_to_image,141,353051,717384,a woman with green hair is standing near a horse,1,,353051,http://images.cocodataset.org/val2017/000000353051.jpg
+text_to_image,142,353051,717966,The young woman is making a face at the horse.,1,,353051,http://images.cocodataset.org/val2017/000000353051.jpg
+text_to_image,143,353051,718125,A woman with green hair standing beside a brow and white horse,1,,353051,http://images.cocodataset.org/val2017/000000353051.jpg
+text_to_image,144,353051,718602,a woman in green hairs on the field with a brown horse,1,,353051,http://images.cocodataset.org/val2017/000000353051.jpg
+text_to_image,145,372718,447563,A clear vase that has some flowers in it.,1,,372718,http://images.cocodataset.org/val2017/000000372718.jpg
+text_to_image,146,372718,448517,A vase with some water and dead flowers in it.,1,,372718,http://images.cocodataset.org/val2017/000000372718.jpg
+text_to_image,147,372718,454715,Some flowers in a clear vase filled with water.,1,,372718,http://images.cocodataset.org/val2017/000000372718.jpg
+text_to_image,148,372718,454802,A flower and vase that are in the water.,1,,372718,http://images.cocodataset.org/val2017/000000372718.jpg
+text_to_image,149,372718,454838,A glass vase of many flowers with water inside.,1,,372718,http://images.cocodataset.org/val2017/000000372718.jpg
+text_to_image,150,396200,639449,A person on a skateboard on a street.,2,,431848,http://images.cocodataset.org/val2017/000000396200.jpg
+text_to_image,151,396200,639680,Two men who are riding on skateboards.,1,,396200,http://images.cocodataset.org/val2017/000000396200.jpg
+text_to_image,152,396200,640427,Two skate boarders are performing on a city sidewalk.,1,,396200,http://images.cocodataset.org/val2017/000000396200.jpg
+text_to_image,153,396200,641591,One young man films another on a skateboard,1,,396200,http://images.cocodataset.org/val2017/000000396200.jpg
+text_to_image,154,396200,642494,Young adults riding on city sidewalk with skateboards.,1,,396200,http://images.cocodataset.org/val2017/000000396200.jpg
+text_to_image,155,421757,42446,Two boats are floating on the river near the shore.,1,,421757,http://images.cocodataset.org/val2017/000000421757.jpg
+text_to_image,156,421757,42944,Two boats floating next to each other on a lake.,1,,421757,http://images.cocodataset.org/val2017/000000421757.jpg
+text_to_image,157,421757,44381,two boats are idly floating on a lake.,1,,421757,http://images.cocodataset.org/val2017/000000421757.jpg
+text_to_image,158,421757,47558,Two boats floating on a lake next to a forest.,1,,421757,http://images.cocodataset.org/val2017/000000421757.jpg
+text_to_image,159,421757,47561,Two white boats travel on a wooded waterway.,1,,421757,http://images.cocodataset.org/val2017/000000421757.jpg
+text_to_image,160,431848,450527,A man is doing a trick on a sidewalk curb.,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,161,431848,459857,A person doing a trick on a skateboard,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,162,431848,462710,A black and white photo of a man doing a trick on his skateboard.,1,,431848,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,163,431848,463079,a man skating on a drying ground with his hands up,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,164,431848,468896,A person jumping up in the air on a skateboard.,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,165,433243,227396,a zebra and a giraffe stand next to each other.,1,,433243,http://images.cocodataset.org/val2017/000000433243.jpg
+text_to_image,166,433243,227789,A zebra and a giraffe eat some hay together.,1,,433243,http://images.cocodataset.org/val2017/000000433243.jpg
+text_to_image,167,433243,229364,Giraffe and a zebra standing side by side,1,,433243,http://images.cocodataset.org/val2017/000000433243.jpg
+text_to_image,168,433243,233135,A giraffe and a zebra stand side by side as they eat.,1,,433243,http://images.cocodataset.org/val2017/000000433243.jpg
+text_to_image,169,433243,244184,A giraffe eats next to a zebra among some rocks.,1,,433243,http://images.cocodataset.org/val2017/000000433243.jpg
+text_to_image,170,437205,301406,The young boy just finished eating the banana.,1,,437205,http://images.cocodataset.org/val2017/000000437205.jpg
+text_to_image,171,437205,301496,A smiling boy sitting on a couch holds a banana peel,1,,437205,http://images.cocodataset.org/val2017/000000437205.jpg
+text_to_image,172,437205,304724,A young boy who is eating a banana.,1,,437205,http://images.cocodataset.org/val2017/000000437205.jpg
+text_to_image,173,437205,305192,a close up of a child holding a banana,1,,437205,http://images.cocodataset.org/val2017/000000437205.jpg
+text_to_image,174,437205,307250,a small boy in a blue shirt holding a banana peel,1,,437205,http://images.cocodataset.org/val2017/000000437205.jpg
+text_to_image,175,447200,165597,Two small dogs on leashes walking on a brick pathway.,1,,447200,http://images.cocodataset.org/val2017/000000447200.jpg
+text_to_image,176,447200,169077,Two different colored dogs standing on a brick walkway.,1,,447200,http://images.cocodataset.org/val2017/000000447200.jpg
+text_to_image,177,447200,169968,a black and white dog and a brown and white dog both on leashes,1,,447200,http://images.cocodataset.org/val2017/000000447200.jpg
+text_to_image,178,447200,171471,A black and white small dog sitting next to a brown and white small dog.,1,,447200,http://images.cocodataset.org/val2017/000000447200.jpg
+text_to_image,179,447200,173664,TWO PET DOGS ARE ON A LEASH,1,,447200,http://images.cocodataset.org/val2017/000000447200.jpg
+text_to_image,180,448448,275916,Two giraffes grazing on some green leaves in the field.,1,,448448,http://images.cocodataset.org/val2017/000000448448.jpg
+text_to_image,181,448448,278352,Two giraffes grazing from a tree in a field.,1,,448448,http://images.cocodataset.org/val2017/000000448448.jpg
+text_to_image,182,448448,280782,GIRAFFES EATING THE SHRUBBERY OR THE TOP OF TREES,1,,448448,http://images.cocodataset.org/val2017/000000448448.jpg
+text_to_image,183,448448,283008,two giraffes eating leaves together off of a tree,1,,448448,http://images.cocodataset.org/val2017/000000448448.jpg
+text_to_image,184,448448,286092,"Giraffes love the tender, young leaves on trees.",1,,448448,http://images.cocodataset.org/val2017/000000448448.jpg
+text_to_image,185,456559,354997,A man wearing sunglasses and a black hat.,1,,456559,http://images.cocodataset.org/val2017/000000456559.jpg
+text_to_image,186,456559,356614,"A picture of a man wearing a suit, hat, and sunglasses.",1,,456559,http://images.cocodataset.org/val2017/000000456559.jpg
+text_to_image,187,456559,357871,"Man posed in flashy clothes, with hat and sunglasses.",1,,456559,http://images.cocodataset.org/val2017/000000456559.jpg
+text_to_image,188,456559,357985,A smiling man in a hat is wearing sunglasses.,1,,456559,http://images.cocodataset.org/val2017/000000456559.jpg
+text_to_image,189,456559,361681,A man with a hat and a tie standing.,1,,456559,http://images.cocodataset.org/val2017/000000456559.jpg
+text_to_image,190,465430,597164,a couple of sandwiches are on a pan,1,,465430,http://images.cocodataset.org/val2017/000000465430.jpg
+text_to_image,191,465430,597338,Two sandwhiches sitting on a pan with tin foil.,1,,465430,http://images.cocodataset.org/val2017/000000465430.jpg
+text_to_image,192,465430,597398,Two sandwiches on Rye bread sit on a foil covered pan.,1,,465430,http://images.cocodataset.org/val2017/000000465430.jpg
+text_to_image,193,465430,597920,Some cooked breads are on top of a plate.,1,,465430,http://images.cocodataset.org/val2017/000000465430.jpg
+text_to_image,194,465430,599846,Two sandwiches with toasted bread set on a baking sheet that has tinfoil over it.,1,,465430,http://images.cocodataset.org/val2017/000000465430.jpg
+text_to_image,195,475678,315089,"Many pieces of luggage gathers together, all with tags attached.",1,,475678,http://images.cocodataset.org/val2017/000000475678.jpg
+text_to_image,196,475678,317831,Rows of various colored suitcases at an airport.,1,,475678,http://images.cocodataset.org/val2017/000000475678.jpg
+text_to_image,197,475678,318107,A pile of different colored bags of luggage sitting on a floor.,1,,475678,http://images.cocodataset.org/val2017/000000475678.jpg
+text_to_image,198,475678,318545,Three rows of luggage of various color and size.,1,,475678,http://images.cocodataset.org/val2017/000000475678.jpg
+text_to_image,199,475678,318722,Several suit cases lined in rows with luggage tags on them.,1,,475678,http://images.cocodataset.org/val2017/000000475678.jpg
+text_to_image,200,481573,141833,Boy standing on a skate board as seen from under the board.,4,,431848,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,201,481573,142661,There is a young man standing on a skate board.,4,,431848,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,202,481573,146327,The front edge of a well used skateboard.,6,,172935,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,203,481573,152279,A person that is on top of a skateboard.,4,,431848,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,204,481573,154232,A man riding a skateboard on a ramp.,4,,396200,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,205,494427,573422,A laptop computer sitting on top of a wooden table.,2,,26564,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,206,494427,573446,a laptop computer is turned on at a table,2,,26564,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,207,494427,574898,A dell inspiron laptop is sitting on a desk..,1,,494427,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,208,494427,575579,a small silver laptop on a wooden table,1,,494427,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,209,494427,576830,AN INSPIRION LAPTOP SITTING ON THE TOP OF A TABLE WHICH IS WOOD,1,,494427,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,210,522889,388872,Venus Williams is swinging at the tennis ball at the game.,1,,522889,http://images.cocodataset.org/val2017/000000522889.jpg
+text_to_image,211,522889,391323,"a black woman wearing white attire and shoes running on a tennis court,",1,,522889,http://images.cocodataset.org/val2017/000000522889.jpg
+text_to_image,212,522889,391704,A woman who is running and swinging a tennis racket.,1,,522889,http://images.cocodataset.org/val2017/000000522889.jpg
+text_to_image,213,522889,392613,Female tennis player in full run on a blue court to complete a backhand return.,1,,522889,http://images.cocodataset.org/val2017/000000522889.jpg
+text_to_image,214,522889,394251,A female tennis player swinging her racket and running,1,,522889,http://images.cocodataset.org/val2017/000000522889.jpg
+text_to_image,215,527695,361141,A bowl of some broccoli that is chopped.,1,,527695,http://images.cocodataset.org/val2017/000000527695.jpg
+text_to_image,216,527695,361969,Cooked broccoli in serving dish sitting on cloth hot pad.,1,,527695,http://images.cocodataset.org/val2017/000000527695.jpg
+text_to_image,217,527695,364837,A white tray of broccoli on a table.,1,,527695,http://images.cocodataset.org/val2017/000000527695.jpg
+text_to_image,218,527695,365179,A white and blue plate full of broccoli.,1,,527695,http://images.cocodataset.org/val2017/000000527695.jpg
+text_to_image,219,527695,367963,The broccoli platter in the dish is mostly eaten up.,1,,527695,http://images.cocodataset.org/val2017/000000527695.jpg
+text_to_image,220,534605,6151,Man in motorcycle leathers standing in front of a group of bikes,1,,534605,http://images.cocodataset.org/val2017/000000534605.jpg
+text_to_image,221,534605,6271,"Bikers, dressed in their gear, standing near their motorcycles.",1,,534605,http://images.cocodataset.org/val2017/000000534605.jpg
+text_to_image,222,534605,7990,A group of men stand next to their bicycles.,1,,534605,http://images.cocodataset.org/val2017/000000534605.jpg
+text_to_image,223,534605,8173,Three men standing around their motorcycles in a parking lot.,1,,534605,http://images.cocodataset.org/val2017/000000534605.jpg
+text_to_image,224,534605,8272,Group of three motorcyclists standing in front of their motorcycles.,1,,534605,http://images.cocodataset.org/val2017/000000534605.jpg
+text_to_image,225,554595,267806,A man laying on top of a sandy beach laying next to a surfboard.,1,,554595,http://images.cocodataset.org/val2017/000000554595.jpg
+text_to_image,226,554595,271733,A man laying on the beach next to a surfboard.,1,,554595,http://images.cocodataset.org/val2017/000000554595.jpg
+text_to_image,227,554595,272831,A man sits on a shore with his surfboard.,1,,554595,http://images.cocodataset.org/val2017/000000554595.jpg
+text_to_image,228,554595,277271,A man in a blue shirt laying next to a yellow surfboard.,1,,554595,http://images.cocodataset.org/val2017/000000554595.jpg
+text_to_image,229,554595,278600,a close up of a person sitting on a beach next to a surf board,1,,554595,http://images.cocodataset.org/val2017/000000554595.jpg
+text_to_image,230,568439,779297,A couple of double high buses that are in the street.,1,,568439,http://images.cocodataset.org/val2017/000000568439.jpg
+text_to_image,231,568439,780314,two public transit buses on a city street,2,,213605,http://images.cocodataset.org/val2017/000000568439.jpg
+text_to_image,232,568439,780926,A man walking down a street past a double decker bus.,1,,568439,http://images.cocodataset.org/val2017/000000568439.jpg
+text_to_image,233,568439,781904,a couple of buses that are parked next to each other,1,,568439,http://images.cocodataset.org/val2017/000000568439.jpg
+text_to_image,234,568439,782867,Two double-decker buses going in opposite directions on a road.,1,,568439,http://images.cocodataset.org/val2017/000000568439.jpg
+text_to_image,235,574297,753979,A man in a helmet is riding a horse across a dirt road,1,,574297,http://images.cocodataset.org/val2017/000000574297.jpg
+text_to_image,236,574297,756103,a man sits on top of a horse,1,,574297,http://images.cocodataset.org/val2017/000000574297.jpg
+text_to_image,237,574297,756220,The jockey is riding a horse on the beaten path.,1,,574297,http://images.cocodataset.org/val2017/000000574297.jpg
+text_to_image,238,574297,759437,A man that is riding a horse on a dirt road.,1,,574297,http://images.cocodataset.org/val2017/000000574297.jpg
+text_to_image,239,574297,760115,A man dressed as a jockey riding a horse along a path.,1,,574297,http://images.cocodataset.org/val2017/000000574297.jpg

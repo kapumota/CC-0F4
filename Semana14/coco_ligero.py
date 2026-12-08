@@ -19,7 +19,7 @@ BASE = Path(__file__).resolve().parent
 ROOT = BASE / 'datos' / 'ligero'
 ANNOT = ROOT / 'captions_val2017.json'
 ANNOT_URL = 'https://huggingface.co/datasets/merve/coco/resolve/main/annotations/captions_val2017.json'
-IMAGE_URL = 'https://images.cocodataset.org/val2017/'
+IMAGE_URL = 'https://s3.amazonaws.com/images.cocodataset.org/val2017/'
 RESULTS = BASE / 'resultados' / 'ligero'
 
 

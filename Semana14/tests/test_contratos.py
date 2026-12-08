@@ -88,7 +88,7 @@ class TestsCodigo(unittest.TestCase):
         self.assertEqual(idx.tolist(), [2, 3, 1])  # empate 2 y 3: gana el indice menor
         self.assertTrue((np.diff(sc) <= 0).all())
 
-    def test_margen_negativo_duro_coincide_con_rango(self):
+    def test_margen_negativo_dificil_coincide_con_rango(self):
         # Vectores construidos a mano solo para comprobar la identidad: rango > 1  <=>  margen <= 0
         rng = np.random.default_rng(0)
         I = rng.normal(size=(30, 8)).astype("float32")
@@ -99,7 +99,7 @@ class TestsCodigo(unittest.TestCase):
         m = cr.margenes_t2i(T, I, cap_img, block=16)
         r, _ = cr.ranks_t2i(T, I, cap_img, block=16)
         self.assertEqual((r > 1).tolist(), (m["margen"] <= 0).tolist())
-        self.assertTrue((m["negativo_duro_idx"] != cap_img).all())
+        self.assertTrue((m["negativo_dificil_idx"] != cap_img).all())
         self.assertTrue(0 < (r > 1).sum() < len(r))  # el caso cubre aciertos y fallos
 
     def test_margen_con_empate_es_cero(self):
@@ -107,7 +107,7 @@ class TestsCodigo(unittest.TestCase):
         T = np.array([[0.5, 0.5]], dtype="float32")
         m = cr.margenes_t2i(T, I, np.array([0]))
         self.assertEqual(float(m["margen"][0]), 0.0)
-        self.assertEqual(int(m["negativo_duro_idx"][0]), 1)
+        self.assertEqual(int(m["negativo_dificil_idx"][0]), 1)
 
     def test_cache_rechaza_dimensiones_y_valores_no_finitos(self):
         corpus = {"manifest_sha256": "control", "texts": ["una caption"]}
@@ -126,7 +126,7 @@ class TestsCodigo(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 cr.cargar_embeddings_cache({"manifest_sha256": "x", "texts": ["a"]})
 
-    def test_analyze_escribe_negativos_duros_coherentes(self):
+    def test_analyze_escribe_negativos_dificiles_coherentes(self):
         # Corpus minimo escrito a mano solo para ejercitar el flujo de analyze (sin torch ni COCO).
         rng = np.random.default_rng(1)
         n = 8
@@ -144,14 +144,14 @@ class TestsCodigo(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cr, "RES", Path(tmp)), \
                 mock.patch.object(cr, "_environment", return_value={}):
             res = cr.analyze(corpus, I, T)
-            hd = pd.read_csv(Path(tmp) / "negativos_duros_t2i.csv")
+            hd = pd.read_csv(Path(tmp) / "negativos_dificiles_t2i.csv")
             rk = pd.read_csv(Path(tmp) / "ranks_por_consulta.csv")
         rt = rk[rk.direction == "text_to_image"].set_index("caption_id")["rank"]
         self.assertEqual(len(hd), 2 * n)
         self.assertTrue((hd.margen.diff().dropna() >= 0).all())  # ordenado por margen
         for _, f in hd.iterrows():
             self.assertEqual(int(rt[f.caption_id] > 1), int(f.margen <= 0))
-        self.assertEqual(res["negativos_duros_t2i"]["fallos_margen_no_positivo"], int((hd.margen <= 0).sum()))
+        self.assertEqual(res["negativos_dificiles_t2i"]["fallos_margen_no_positivo"], int((hd.margen <= 0).sum()))
 
     def test_sin_datos_no_hay_evidencia(self):
         if not cr.MANIFEST.exists():

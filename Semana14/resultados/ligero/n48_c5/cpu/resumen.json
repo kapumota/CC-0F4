@@ -1,0 +1,94 @@
+{
+  "dataset": "MS COCO val2017",
+  "n_images": 48,
+  "n_captions": 240,
+  "modelo": "ViT-B-32",
+  "checkpoint": "laion2b_s34b_b79k",
+  "huella": "b06d3e996c1b41da939ee43e5d5254e6abebaa2c0a034660acb1c7357d2fff7d",
+  "cache_embeddings": false,
+  "dispositivo_solicitado": "cpu",
+  "dispositivo_inferencia": "cpu",
+  "entorno": {
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu128",
+    "open_clip_torch": "3.3.0",
+    "cuda": false,
+    "dispositivo": "CPU"
+  },
+  "segundos": 70.9,
+  "imagen_a_texto": {
+    "n": 48,
+    "R@1": 0.9583333333333334,
+    "R@5": 0.9791666666666666,
+    "R@10": 1.0,
+    "MRR": 0.9717261904761904,
+    "rango_mediano": 1.0,
+    "rango_p90": 1.0,
+    "ic95": {
+      "R@1": [
+        0.8958333333333334,
+        1.0
+      ],
+      "R@5": [
+        0.9375,
+        1.0
+      ],
+      "R@10": [
+        1.0,
+        1.0
+      ],
+      "MRR": [
+        0.9255952380952381,
+        1.0
+      ]
+    }
+  },
+  "texto_a_imagen": {
+    "n": 240,
+    "R@1": 0.9333333333333333,
+    "R@5": 0.9958333333333333,
+    "R@10": 1.0,
+    "MRR": 0.961111111111111,
+    "rango_mediano": 1.0,
+    "rango_p90": 1.0,
+    "ic95": {
+      "R@1": [
+        0.8708333333333333,
+        0.9791666666666666
+      ],
+      "R@5": [
+        0.9875,
+        1.0
+      ],
+      "R@10": [
+        1.0,
+        1.0
+      ],
+      "MRR": [
+        0.9215104166666667,
+        0.9895833333333334
+      ]
+    }
+  },
+  "negativos_dificiles_t2i": {
+    "fallos_margen_no_positivo": 16,
+    "margen_mediano_aciertos": 0.10715561360120773,
+    "margen_mediano_fallos": -0.009929731488227844,
+    "aciertos_fragiles_margen_menor_0.01": 6
+  },
+  "convenciones": [
+    "i2t: rango de la mejor caption propia entre todas las captions",
+    "t2i: rango de la imagen propia entre las 48",
+    "empates pesimistas: negativos con puntuacion mayor o igual preceden al positivo",
+    "IC95: bootstrap sobre imagenes, 1.000 remuestreos, semilla fija"
+  ],
+  "amenazas": [
+    "Posible contaminacion: el preentrenamiento (LAION-2B) pudo incluir imagenes de COCO.",
+    "val2017 no es el split Karpathy 5K; no comparar sin aclararlo con cifras publicadas.",
+    "Los qrels no son exhaustivos: otras imagenes pueden ser semanticamente validas."
+  ],
+  "modalidad": "laboratorio_reducido_no_benchmark_coco5k",
+  "fuente_anotaciones": "https://huggingface.co/datasets/merve/coco/resolve/main/annotations/captions_val2017.json",
+  "advertencia": "R@k y MRR dependen del tamano de la galeria; NO comparar con COCO 5K."
+}

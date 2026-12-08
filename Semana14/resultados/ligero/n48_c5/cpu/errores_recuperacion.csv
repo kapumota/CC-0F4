@@ -1,0 +1,19 @@
+direction,query_index,image_id,caption_id,query,rank,top1_text,top1_image_id,coco_url
+image_to_text,14,172935,,,7,A black and white photo of a man doing a trick on his skateboard.,431848,http://images.cocodataset.org/val2017/000000172935.jpg
+image_to_text,19,213605,,,2,two public transit buses on a city street,568439,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,202,481573,146327,The front edge of a well used skateboard.,6,,172935,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,200,481573,141833,Boy standing on a skate board as seen from under the board.,4,,431848,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,201,481573,142661,There is a young man standing on a skate board.,4,,431848,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,203,481573,152279,A person that is on top of a skateboard.,4,,431848,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,204,481573,154232,A man riding a skateboard on a ramp.,4,,396200,http://images.cocodataset.org/val2017/000000481573.jpg
+text_to_image,15,30213,721939,A kitchen filled with a stove top oven and a refrigerator.,2,,7574,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,19,30213,735898,"A kitchen has an island, icebox, and sink in it.",2,,7574,http://images.cocodataset.org/val2017/000000030213.jpg
+text_to_image,98,213605,354725,A congested road where different vehicles are running.,2,,219271,http://images.cocodataset.org/val2017/000000213605.jpg
+text_to_image,150,396200,639449,A person on a skateboard on a street.,2,,431848,http://images.cocodataset.org/val2017/000000396200.jpg
+text_to_image,160,431848,450527,A man is doing a trick on a sidewalk curb.,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,161,431848,459857,A person doing a trick on a skateboard,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,163,431848,463079,a man skating on a drying ground with his hands up,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,164,431848,468896,A person jumping up in the air on a skateboard.,2,,396200,http://images.cocodataset.org/val2017/000000431848.jpg
+text_to_image,205,494427,573422,A laptop computer sitting on top of a wooden table.,2,,26564,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,206,494427,573446,a laptop computer is turned on at a table,2,,26564,http://images.cocodataset.org/val2017/000000494427.jpg
+text_to_image,231,568439,780314,two public transit buses on a city street,2,,213605,http://images.cocodataset.org/val2017/000000568439.jpg

@@ -4,7 +4,7 @@
 
 Esta semana continúa la recuperación estudiada anteriormente y la evaluación reproducible de la Semana 13. La diferencia es que la consulta y la colección pueden pertenecer a modalidades distintas. La Semana 15 reutiliza los embeddings de esta semana.
 
-En la lectura se estudian codificadores duales, similitud coseno, temperatura, InfoNCE simétrica, falsos negativos, recuperación bidireccional, ranking con empates, Recall@k, MRR, bootstrap agrupado por imagen, negativos duros y margen.
+En la lectura se estudian codificadores duales, similitud coseno, temperatura, InfoNCE simétrica, falsos negativos, recuperación bidireccional, ranking con empates, Recall@k, MRR, bootstrap agrupado por imagen, negativos difíciles y margen.
 
 #### Materiales
 
@@ -67,11 +67,11 @@ Abre `Semana14/Cuaderno14-CC-0F4.ipynb` y después `Semana14/Laboratorio14-CC-0F
 
 #### Experimento completo opcional
 
-El procesamiento de COCO val2017 completo se mantiene en `coco_real.py` para comparaciones del docente. **No es requisito para realizar la práctica ligera**. Si decides ejecutarlo, sigue sus instrucciones y conserva por separado los resultados. No compares las métricas de una galería de 48 imágenes con las de una galería de 5.000 como si fueran el mismo benchmark.
+El procesamiento de COCO val2017 completo se mantiene en `coco_real.py` para comparaciones avanzadas. **No es requisito para realizar la práctica ligera**. Si decides ejecutarlo, sigue sus instrucciones y conserva por separado los resultados. No compares las métricas de una galería de 48 imágenes con las de una galería de 5.000 como si fueran el mismo benchmark.
 
 #### Archivos de salida y trazabilidad
 
-El modo ligero guarda los resultados bajo `Semana14/resultados/ligero/`, separados por tamaño del conjunto y dispositivo. Comprueba `manifiesto.json`, `resumen.json`, `ranks_por_consulta.csv`, `errores_recuperacion.csv`, `negativos_duros_t2i.csv` y `openclip_embeddings.npz`. Registra identificadores de COCO, configuración y modelo; conserva los datos y resultados voluminosos fuera de Git.
+El modo ligero guarda los resultados bajo `Semana14/resultados/ligero/`, separados por tamaño del conjunto y dispositivo. Comprueba `manifiesto.json`, `resumen.json`, `ranks_por_consulta.csv`, `errores_recuperacion.csv`, `negativos_dificiles_t2i.csv` y `openclip_embeddings.npz`. Registra identificadores de COCO, configuración y modelo; conserva los datos y resultados voluminosos fuera de Git.
 
 #### Entrega académica
 
