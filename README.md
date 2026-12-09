@@ -1,6 +1,5 @@
 ### CC0F4 - Tópicos de Ciencia de la Computación I
 
-**Tema del periodo 2026-2:** Sistemas de IA con Agentes y Recuperación Multimodal.
 
 Este curso estudia cómo diseñar, implementar y evaluar sistemas de inteligencia artificial que combinan modelos fundacionales, contexto, recuperación de información, herramientas, estado, memoria, agentes y multimodalidad. 
 
