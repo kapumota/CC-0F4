@@ -1,7 +1,7 @@
 """Pruebas de contrato del CODIGO. No son datos del curso ni evidencia experimental.
 
 Los casos de este archivo son minimos y escritos a mano para comprobar formulas y flujo.
-El cuaderno1 5 y el laboratorio 15 nunca los usan.
+El cuaderno 15 y el laboratorio 15 nunca los usan.
 """
 import ast
 import json
