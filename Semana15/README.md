@@ -1,4 +1,4 @@
-### Semana 15. Recuperacion, verificacion y generacion multimodal con evidencia
+### Semana 15:  Recuperacion, verificacion y generacion multimodal con evidencia
 
 #### Objetivo y continuidad
 
@@ -83,7 +83,7 @@ Cuando esos archivos ya existen y la caché es válida, **no repitas** dichos co
 
 Se mantienen los siguientes criterios de la Semana 13: las citas deben corresponder a IDs observados y la respuesta debe estar citada; una traza invalida vale cero. A0 = top-1 OpenCLIP; A1 = recuperacion top-2 y verificacion con SmolVLM. `gold_en_observados` es el techo de A1. Citar correctamente **no demuestra** que el VLM haya utilizado la evidencia de forma causal. La generacion de una frase ilustrativa requiere inspeccion humana de la imagen y del texto.
 
-**Las muestras pequenas, sus IC95 y los casos rescatados o rotos son exploratorios.** Si aparecen cero casos rescatados o cero rotos, se registra cero; no se fuerzan ejemplos. El analisis usa los casos realmente observados, hasta tres por categoria.
+**Las muestras pequenas, sus IC95 y los casos rescatados o rotos son exploratorios.** Si aparecen cero casos rescatados o cero rotos, se registra cero,  no se fuerzan ejemplos. El analisis usa los casos realmente observados, hasta tres por categoria.
 
 #### Materiales de la semana
 
@@ -106,7 +106,7 @@ La fuente `facebook/textvqa`, las imagenes de TextVQA y Tesseract no forman part
 
 #### Cierre del curso y continuidad al proyecto final
 
-No se exige una campaña adicional de benchmarking. La presentación final puede resumir en una tabla el origen de datos, la recuperación OpenCLIP (Semana 14), las citas verificadas (Semana 13), la comparación descriptiva A0/A1 (Semana 15), una demostración generativa si existe, y los límites del experimento. Se defiende el sistema y sus trazas, no la cantidad de GPUs ni de descargas. La Semana 16 se dedica al proyecto final según la programación general del curso, sin imponer un nuevo dataset.
+No se exige una campaña adicional de benchmarking. La presentación final puede resumir en una tabla el origen de datos, la recuperación OpenCLIP (Semana 14), las citas verificadas (Semana 13), la comparación descriptiva A0/A1 (Semana 15), una demostración generativa si existe, y los límites del experimento. Se defiende el sistema y sus trazas, no la cantidad de GPUs ni de descargas. La Semana 16 se dedica al proyecto final según la programación general del curso.
 
 #### Fuentes
 
