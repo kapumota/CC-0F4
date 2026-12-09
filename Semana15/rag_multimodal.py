@@ -3,19 +3,18 @@
 Sistema evaluado (consulta de texto -> imagen citada, galeria ligera de Semana 14)
   A0_recuperacion   OpenCLIP (embeddings de la Semana 14): responde con la imagen top-1.
   A1_rerank_vlm     OpenCLIP recupera k candidatas; un VLM (SmolVLM-256M) puntua cada una con
-                    logits de los tokens validos Yes/No a la pregunta "la imagen corresponde a la descripcion?";
+                    logits de los tokens validos Yes/No a la pregunta "la imagen corresponde a la descripcion?",
                     se responde y se cita la candidata de mayor puntuacion.
 
 Contrato de trazas (mismo principio que la Semana 13)
   * cited_ids debe ser subconjunto de observed (lo que el sistema recupero) y contener la respuesta.
-  * observed debe pertenecer a la coleccion; question_id no puede repetirse por arquitectura.
+  * observed debe pertenecer a la coleccion, question_id no puede repetirse por arquitectura.
   * Una traza invalida vale 0 y se registra el motivo.
 
 Notas de honestidad
   * Las consultas son captions humanas de COCO; el positivo es la imagen anotada. Otras imagenes pueden
     ser validas y no figurar en los qrels. Hay posible contaminacion (LAION-2B).
   * Citar la imagen correcta NO demuestra que el VLM haya usado esa evidencia de forma causal.
-  * Disenio docente: no esta validado contra otro sistema ni contra jueces humanos.
 No hay resultados simulados; las corridas se generan con el corpus real descargado.
 """
 from __future__ import annotations
@@ -44,9 +43,8 @@ PROMPT_VERIFICADOR = ('Does this image match the description "{q}"? '
                       "Answer with Yes or No.")
 
 
-# ----------------------------------------------------------------------------
-# Reutilizacion ESTRICTA de los 48 originales y embeddings reales de Semana14
-# ----------------------------------------------------------------------------
+# Reutilizacion ESTRICTA de los 48 originales y embeddings reales de la semana 14
+
 def cargar_base_ligera(n_imagenes: int = N_IMAGENES, captions: int = CAPTIONS_POR_IMAGEN,
                       dispositivo: str = DISPOSITIVO_EMBEDDINGS):
     """Solo lee datos/caches de Semana 14. Nunca descarga ni recalcula OpenCLIP."""
@@ -70,10 +68,8 @@ def cargar_base_ligera(n_imagenes: int = N_IMAGENES, captions: int = CAPTIONS_PO
             raise ValueError("Embeddings no normalizados; revisa la cache de Semana14")
     return corpus, I, T, huella, ruta
 
-
-# ----------------------------------------------------------------------------
 # Consultas y recuperacion (funciones puras)
-# ----------------------------------------------------------------------------
+
 def muestrear_consultas(corpus: dict, n: int, semilla: int = SEMILLA) -> list:
     """n imagenes distintas al azar y UNA caption por imagen. Se fija antes de ver resultados.
 
@@ -98,10 +94,8 @@ def recuperar(q: np.ndarray, I: np.ndarray, k: int):
     """Top-k por similitud coseno (vectores unitarios). Empate exacto: gana el indice menor."""
     return cr.top_k_imagenes(q, I, k)
 
-
-# ----------------------------------------------------------------------------
 # Trazas y validacion
-# ----------------------------------------------------------------------------
+
 def generar_trazas(consultas: list, corpus: dict, I: np.ndarray, T: np.ndarray, k: int, scorer=None) -> list:
     """Produce las trazas A0 y (si hay scorer) A1 para cada consulta.
 
@@ -228,9 +222,8 @@ def tabla_pareada(filas: list):
     return t.reset_index()
 
 
-# ----------------------------------------------------------------------------
 # Verificador VLM real
-# ----------------------------------------------------------------------------
+
 def _abrir_vlm(device: str):
     import torch
     if device == "auto":
@@ -302,10 +295,8 @@ def generar_respuesta(corpus: dict, texto: str, image_id: str, device: str = "cp
             "image_id": str(image_id), "modelo": tv.MODEL, "generacion": "real_una_imagen",
             "advertencia": "La cita es trazable; la fidelidad de la descripcion necesita revision humana."}
 
-
-# ----------------------------------------------------------------------------
 # Corrida y resumen
-# ----------------------------------------------------------------------------
+
 def _meta(modo, n, k, semilla, huella, revision, arquitecturas, dispositivo, origen):
     return {"modo": modo, "n_objetivo": n, "k": k, "semilla": semilla,
             "huella_embeddings": huella, "ruta_embeddings": str(origen),
