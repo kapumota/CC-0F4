@@ -1,7 +1,8 @@
 """Pruebas de contrato del CODIGO del RAG multimodal. No son datos del curso ni evidencia experimental.
 
 Los vectores y el 'scorer' de este archivo estan construidos a mano solo para comprobar el contrato
-de trazas, el grader y las metricas. Cuaderno15 y Laboratorio15 nunca los usan.
+de trazas, el grader y las metricas.
+El cuaderno 15 y el laboratorio 15 nunca los usan.
 """
 import json
 import tempfile
