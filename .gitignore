@@ -87,3 +87,11 @@ Thumbs.db
 /Semana13/datos/*.tmp
 /Semana14/datos/ligero/
 /Semana14/resultados/ligero/
+/Semana15/datos/imagenes/
+/Semana15/datos/ocr_tesseract/
+/Semana15/datos/validacion.jsonl
+/Semana15/resultados/rag_*.jsonl
+/Semana15/resultados/rag_*.meta.json
+/Semana15/resultados/resumen_*.json
+/Semana15/resultados/trazas_evaluadas_*.csv
+/Semana15/resultados/demostracion_*.json

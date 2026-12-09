@@ -1,0 +1,17 @@
+architecture,question_id,gold,grupo,valida,motivo,acierto,cita_contiene_gold,gold_en_observados,rango_gold_recuperacion,llamadas_modelo
+A0_recuperacion,667815,7574,7574,True,,1,1,1,1,0
+A1_rerank_vlm,667815,7574,7574,True,,1,1,1,1,2
+A0_recuperacion,735898,30213,30213,True,,0,0,1,2,0
+A1_rerank_vlm,735898,30213,30213,True,,1,1,1,2,2
+A0_recuperacion,694710,65074,65074,True,,1,1,1,1,0
+A1_rerank_vlm,694710,65074,65074,True,,1,1,1,1,2
+A0_recuperacion,795949,195842,195842,True,,1,1,1,1,0
+A1_rerank_vlm,795949,195842,195842,True,,1,1,1,1,2
+A0_recuperacion,96814,203294,203294,True,,1,1,1,1,0
+A1_rerank_vlm,96814,203294,203294,True,,1,1,1,1,2
+A0_recuperacion,757252,242934,242934,True,,1,1,1,1,0
+A1_rerank_vlm,757252,242934,242934,True,,1,1,1,1,2
+A0_recuperacion,718602,353051,353051,True,,1,1,1,1,0
+A1_rerank_vlm,718602,353051,353051,True,,1,1,1,1,2
+A0_recuperacion,305192,437205,437205,True,,1,1,1,1,0
+A1_rerank_vlm,305192,437205,437205,True,,1,1,1,1,2

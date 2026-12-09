@@ -1,0 +1,21 @@
+{
+  "modo": "muestra8_k2_semilla2026",
+  "n_objetivo": 8,
+  "k": 2,
+  "semilla": 2026,
+  "huella_embeddings": "b06d3e996c1b41da939ee43e5d5254e6abebaa2c0a034660acb1c7357d2fff7d",
+  "ruta_embeddings": "/workspace/CC-0F4/Semana14/resultados/ligero/n48_c5/cpu/openclip_embeddings.npz",
+  "n_imagenes": 48,
+  "captions_por_imagen": 5,
+  "modelo_recuperacion": "ViT-B-32/laion2b_s34b_b79k",
+  "modelo_vlm": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "prompt_verificador": "Does this image match the description \"{q}\"? Answer with Yes or No.",
+  "model_revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+  "device_vlm": "cpu",
+  "arquitecturas": [
+    "A0_recuperacion",
+    "A1_rerank_vlm"
+  ],
+  "python": "3.12.3",
+  "limite": "COCO 48; no benchmark oficial ni prueba de fidelidad causal"
+}

@@ -1,0 +1,13 @@
+{
+  "consulta": "A kitchen with a very messy counter space.",
+  "respuesta_generada": "A kitchen has a very messy counter space with a green gift on a plate and stainless steel appliances.",
+  "cited_ids": [
+    "7574"
+  ],
+  "image_id": "7574",
+  "modelo": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "generacion": "real_una_imagen",
+  "advertencia": "La cita es trazable; la fidelidad de la descripcion necesita revision humana.",
+  "corrida": "rag_muestra8_k2_semilla2026.jsonl",
+  "question_id": "667815"
+}

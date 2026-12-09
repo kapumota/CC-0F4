@@ -1,0 +1,101 @@
+{
+  "archivo": "rag_muestra8_k2_semilla2026.jsonl",
+  "k": 2,
+  "n_consultas": 8,
+  "configuracion": {
+    "modo": "muestra8_k2_semilla2026",
+    "n_objetivo": 8,
+    "k": 2,
+    "semilla": 2026,
+    "huella_embeddings": "b06d3e996c1b41da939ee43e5d5254e6abebaa2c0a034660acb1c7357d2fff7d",
+    "ruta_embeddings": "/workspace/CC-0F4/Semana14/resultados/ligero/n48_c5/cpu/openclip_embeddings.npz",
+    "n_imagenes": 48,
+    "captions_por_imagen": 5,
+    "modelo_recuperacion": "ViT-B-32/laion2b_s34b_b79k",
+    "modelo_vlm": "HuggingFaceTB/SmolVLM-256M-Instruct",
+    "prompt_verificador": "Does this image match the description \"{q}\"? Answer with Yes or No.",
+    "model_revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+    "device_vlm": "cpu",
+    "arquitecturas": [
+      "A0_recuperacion",
+      "A1_rerank_vlm"
+    ],
+    "python": "3.12.3",
+    "limite": "COCO 48; no benchmark oficial ni prueba de fidelidad causal"
+  },
+  "n_trazas": 16,
+  "arquitecturas": {
+    "A0_recuperacion": {
+      "n": 8,
+      "validas": 8,
+      "tasa_validas": 1.0,
+      "motivos_invalidez": {},
+      "acierto": {
+        "media": 0.875,
+        "ic95": [
+          0.625,
+          1.0
+        ]
+      },
+      "cita_contiene_gold": {
+        "media": 0.875,
+        "ic95": [
+          0.625,
+          1.0
+        ]
+      },
+      "gold_en_observados": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ]
+      },
+      "llamadas_modelo_por_consulta": 0.0
+    },
+    "A1_rerank_vlm": {
+      "n": 8,
+      "validas": 8,
+      "tasa_validas": 1.0,
+      "motivos_invalidez": {},
+      "acierto": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ]
+      },
+      "cita_contiene_gold": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ]
+      },
+      "gold_en_observados": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ]
+      },
+      "llamadas_modelo_por_consulta": 2.0
+    }
+  },
+  "pareado_A1_menos_A0": {
+    "media": 0.125,
+    "ic95": [
+      0.0,
+      0.375
+    ],
+    "n": 8,
+    "rescatadas": 1,
+    "rotas": 0,
+    "igual": 7
+  },
+  "limites": [
+    "Corpus real de 48 imagenes; no es COCO 5K.",
+    "Muestra pequena: IC95 exploratorios, no evidencia de superioridad estadistica.",
+    "Una cita valida no prueba fidelidad ni causalidad."
+  ]
+}
