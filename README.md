@@ -6,7 +6,7 @@ Este curso estudia cómo diseñar, implementar y evaluar sistemas de inteligenci
 El énfasis está en comprender los componentes, experimentar, medir resultados, analizar errores y defender decisiones técnicas.
 
 > **Lenguaje principal:** Python 3.x  
-> **Entorno:** Imágen de docker,Jupyter Notebook/JupyterLab
+> **Entorno:** Imágen de docker,JupyterLab
 > **Periodo:** 2026-2  
 > **Créditos:** 4  
 > **Horas semanales:** 6 horas  
