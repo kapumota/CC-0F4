@@ -2,7 +2,7 @@
 
 #### Propósito y resultados de aprendizaje
 
-Esta semana integra recuperación, modelos visuales y generación. El estudiante debe distinguir una respuesta producida a partir de una imagen, una respuesta aumentada con el OCR de esa misma imagen y un **RAG multimodal** que recupera evidencia de una colección externa y la **cita**. También debe evaluar la recuperación, la verificación y la validez de las citas por separado, y explicar qué demuestra una cita y qué no.
+Esta semana integra recuperación, modelos visuales y generación. El objetivo es poder distinguir una respuesta producida a partir de una imagen, una respuesta aumentada con el OCR de esa misma imagen y un **RAG multimodal** que recupera evidencia de una colección externa y la **cita**. También debe evaluar la recuperación, la verificación y la validez de las citas por separado, y explicar qué demuestra una cita y qué no.
 
 La **Parte A** (principal) usa 48 imágenes reales de MS COCO val2017 y los embeddings OpenCLIP ligeros de la Semana 14, un VLM local (`SmolVLM-256M-Instruct`) como verificador y un grader de trazas que reutiliza el principio de la Semana 13: lo citado debe estar entre lo observado. La **Parte B** (breve) conserva TextVQA, donde la evidencia es el OCR de la propia imagen, pero es una extension no obligatoria. No se inventan consultas, imágenes, respuestas ni OCR. Si falta cualquier pieza real (datos, pesos, Tesseract), el resultado se marca como no ejecutado.
 
@@ -12,7 +12,7 @@ Vision-language question answering (VQA) recibe una imagen y una pregunta, y pro
 
 En VQA aumentado con OCR, primero se extrae texto de la propia imagen, después se seleccionan los fragmentos relevantes para la pregunta y se entregan al generador junto con la imagen. Es decir: `respuesta = modelo_visual(imagen, pregunta, texto_OCR_seleccionado)`.
 
-En RAG multimodal sobre una colección externa, el recuperador compara la consulta con documentos, imágenes o ambos. Primero obtiene evidencia mediante `evidencia = recuperar(consulta, imagen_opcional, coleccion)`; después genera una respuesta condicionada por la pregunta, la imagen cuando corresponda y esa evidencia: `respuesta = modelo_visual(imagen, pregunta, evidencia)`.
+En RAG multimodal sobre una colección externa, el recuperador compara la consulta con documentos, imágenes o ambos. Primero obtiene evidencia mediante `evidencia = recuperar(consulta, imagen_opcional, coleccion)`, después genera una respuesta condicionada por la pregunta, la imagen cuando corresponda y esa evidencia: `respuesta = modelo_visual(imagen, pregunta, evidencia)`.
 
 Los tres sistemas pueden parecer similares en una interfaz, pero sus afirmaciones científicas son distintas. Seleccionar lineas OCR de una imagen NO demuestra recuperación sobre una base multimodal externa. La Parte A del laboratorio evalúa el tercer escenario sobre una colección externa (COCO val2017). La Parte B conserva el segundo (TextVQA) como contraste.
 
@@ -24,7 +24,7 @@ Es importante no confundir un modelo de representacion como CLIP con un VLM gene
 
 ### Parte A. RAG multimodal con citas sobre COCO
 
-Esta edición de la práctica reutiliza la galería real de 48 imágenes y 240 captions de la Semana 14; no descarga 5.000 imágenes ni recalcula OpenCLIP. El protocolo ligero declara **8 consultas, k=2, semilla 2026**. La comparación A0/A1 requiere 16 verificaciones con el VLM, y un ejemplo independiente de generación muestra qué añade una respuesta en lenguaje natural. La cantidad reducida **no permite** atribuir superioridad estadística.
+Esta edición de la práctica reutiliza la galería real de 48 imágenes y 240 captions de la Semana 14. No descarga 5.000 imágenes ni recalcula OpenCLIP. El protocolo ligero declara **8 consultas, k=2, semilla 2026**. La comparación A0/A1 requiere 16 verificaciones con el VLM, y un ejemplo independiente de generación muestra qué añade una respuesta en lenguaje natural. La cantidad reducida **no permite** atribuir superioridad estadística.
 
 #### A1. El sistema y su pregunta experimental
 
@@ -49,11 +49,11 @@ El **techo del reranking** es la fracción de consultas cuyo positivo está en e
 
 #### A4. El VLM como verificador
 
-En lugar de pedir al VLM texto libre o JSON (poco fiable a esta escala), se le formula *¿esta imagen corresponde a la descripción «q»? Responde Yes o No* y se leen los logits del siguiente token para alternativas Yes/No validadas como tokens completos.
+En lugar de pedir al VLM texto libre o JSON (poco fiable a esta escala), se le formula *¿esta imagen corresponde a la descripción "q"? Responde Yes o No* y se leen los logits del siguiente token para alternativas Yes/No validadas como tokens completos.
 
-La puntuación de verificación se obtiene en tres pasos: primero se suman las probabilidades de los tokens admitidos como respuesta `Yes`; después se suman las de los tokens admitidos como `No`; finalmente se resta el logaritmo de la segunda suma al logaritmo de la primera. Esta diferencia se calcula para cada par de imagen y consulta y permite ordenar las candidatas.
+La puntuación de verificación se obtiene en tres pasos: primero se suman las probabilidades de los tokens admitidos como respuesta `Yes`, después se suman las de los tokens admitidos como `No`, finalmente se resta el logaritmo de la segunda suma al logaritmo de la primera. Esta diferencia se calcula para cada par de imagen y consulta y permite ordenar las candidatas.
 
-Es determinista bajo la configuración fijada, no necesita analizar texto generado y deja una puntuación continua por candidata. Se elige la imagen con la **mayor puntuación de verificación**; ante empate, la de mejor rango de recuperación. El costo es de `k` llamadas al modelo por consulta; si A1 mejora poco y multiplica el costo de verificación, debe decirse.
+Es determinista bajo la configuración fijada, no necesita analizar texto generado y deja una puntuación continua por candidata. Se elige la imagen con la **mayor puntuación de verificación**; ante empate, la de mejor rango de recuperación. El costo es de `k` llamadas al modelo por consulta. Si A1 mejora poco y multiplica el costo de verificación, debe decirse.
 
 Este diseño es exploratorio. No se ha validado frente a otros verificadores ni frente a juicios humanos, y la elección del texto del prompt influye en las puntuaciones.
 
@@ -72,8 +72,8 @@ Una traza inválida vale 0 y conserva el motivo (`CITA_NO_OBSERVADA`, `RESPUESTA
 
 - **acierto:** la imagen citada es el positivo. Para A0 coincide con R@1 sobre la muestra.
 - **gold_en_observados:** el techo descrito en A3.
-- **rescatadas y rotas:** pares donde A1 acierta y A0 falla, y al revés. La diferencia de medias oculta si el VLM corrige o rompe; las dos cuentas lo muestran.
-- **IC95:** bootstrap con la imagen positiva como unidad. La diferencia A1−A0 es **pareada**: se calcula por consulta y se remuestrea el vector de diferencias.
+- **rescatadas y rotas:** pares donde A1 acierta y A0 falla, y al revés. La diferencia de medias oculta si el VLM corrige o rompe. Las dos cuentas lo muestran.
+- **IC95:** bootstrap con la imagen positiva como unidad. La diferencia A1-A0 es **pareada**: se calcula por consulta y se remuestrea el vector de diferencias.
 - **validez y llamadas por consulta.**
 
 Con ocho consultas, una aproximación normal para una proporción cercana a 0,5 tiene semiancho del orden de **±35 puntos porcentuales**; el bootstrap real puede diferir. Estos intervalos son muy imprecisos. Los recuentos de consultas rescatadas, rotas e iguales se interpretan descriptivamente, sin pruebas de superioridad. La configuración se declara antes de mirar los resultados.
@@ -103,7 +103,7 @@ La Parte B es un contraste breve. Aquí la evidencia procede de la **misma image
 
 #### B1. TextVQA y la pregunta sobre texto visual
 
-TextVQA reune preguntas humanas que suelen depender de leer numeros, marcas, carteles o documentos visibles en imágenes. El subconjunto de validación de `facebook/textvqa` contiene 5.000 preguntas con diez respuestas humanas por pregunta. Varias preguntas pueden compartir la misma imagen; por ello la unidad de remuestreo para incertidumbre debe ser la imagen y no cada pregunta de manera independiente.
+TextVQA reune preguntas humanas que suelen depender de leer numeros, marcas, carteles o documentos visibles en imágenes. El subconjunto de validación de `facebook/textvqa` contiene 5.000 preguntas con diez respuestas humanas por pregunta. Varias preguntas pueden compartir la misma imagen, por ello la unidad de remuestreo para incertidumbre debe ser la imagen y no cada pregunta de manera independiente.
 
 El esquema publicado incluye campos como `image_id`, `question_id`, `question`, `image` y `answers`. **No se debe asumir la existencia de `ocr_tokens` en ese dataset**. Algunas distribuciones auxiliares del proyecto disponen de OCR en archivos separados, pero importarlo requiere verificar versión, identificadores y licencia. La extensión opcional utiliza Tesseract como fuente OCR real declarada, no crea tokens artificiales para completar un esquema faltante.
 
@@ -111,7 +111,7 @@ La preparación de TextVQA puede requerir una descarga grande de imágenes. Por 
 
 #### B2. OCR como observación imperfecta
 
-Un OCR convierte una imagen en una lista de secuencias de texto. Puede fallar por resolucion, desenfoque, tipografia, iluminacion, rotacion, oclusiones y lenguas distintas de la configurada. Su salida es una observación computacional, no una transcripcion humana certificada.
+Un OCR convierte una imagen en una lista de secuencias de texto. Puede fallar por resolucion, desenfoque, tipografia, iluminacion, rotacion, oclusiones y lenguajes distintos de la configurado. Su salida es una observación computacional, no una transcripcion humana certificada.
 
 Para una imagen con varias unidades de texto reconocidas, la calidad del OCR se puede describir por cobertura de respuestas: fracción de preguntas para las que alguna respuesta humana aparece como secuencia de tokens en el OCR. Esta medida es diagnostica y usa respuestas gold solo durante la evaluación. **Nunca debe utilizarse para seleccionar evidencia durante la inferencia**.
 
@@ -119,7 +119,7 @@ Si la respuesta humana no aparece literalmente en OCR, el VLM aún podria inferi
 
 #### B3. Recuperación lexica dentro de la imagen
 
-El recuperador del laboratorio normaliza la pregunta y cada unidad OCR. Aplica solapamiento de términos, filtrando palabras muy frecuentes. La similitud de Jaccard entre los tokens de la pregunta y los de una unidad OCR se calcula así: `Jaccard = tokens_compartidos / tokens_distintos_en_ambos_textos`. El numerador cuenta los términos presentes en los dos textos; el denominador cuenta cada término distinto una sola vez.
+El recuperador del laboratorio normaliza la pregunta y cada unidad OCR. Aplica solapamiento de términos, filtrando palabras muy frecuentes. La similitud de Jaccard entre los tokens de la pregunta y los de una unidad OCR se calcula así: `Jaccard = tokens_compartidos/tokens_distintos_en_ambos_textos`. El numerador cuenta los términos presentes en los dos textos, el denominador cuenta cada término distinto una sola vez.
 
 Solo se califican como evidencia recuperada las unidades con interseccion no vacia. Cuando no existe ninguna coincidencia, el código puede entregar las primeras unidades OCR como contexto de respaldo, pero registra `fallback_recuperacion = True` y puntuacion cero. **Ese caso no debe contabilizarse como un exito de recuperación**.
 
@@ -139,7 +139,7 @@ Solo si se dispone de recursos para la extensión TextVQA, se puede comenzar con
 
 #### B5. VLM generativo y presupuesto de inferencia
 
-El modelo de referencia es `HuggingFaceTB/SmolVLM-256M-Instruct`. Su tamano permite ejercicios de laboratorio de alcance limitado, pero el procesamiento de imágenes sigue siendo costoso en CPU. La tarjeta del modelo muestra una interfaz con `AutoProcessor` y carga multimodal mediante la familia de clases de Transformers apropiada a la versión instalada.
+El modelo de referencia es `HuggingFaceTB/SmolVLM-256M-Instruct`. Su tamaño permite ejercicios de laboratorio de alcance limitado, pero el procesamiento de imágenes sigue siendo costoso en CPU. La tarjeta del modelo muestra una interfaz con `AutoProcessor` y carga multimodal mediante la familia de clases de Transformers apropiada a la versión instalada.
 
 La inferencia debe congelar configuracion de generación, pesos, revisión, temperatura, limite de tokens, tamaño de imagen, dispositivo y versiones de dependencias. El protocolo por defecto usa generación determinista con `do_sample=False`, pero reproducibilidad bit a bit entre GPU, CPU y versiones distintas no puede garantizarse sin más controles.
 
@@ -149,7 +149,7 @@ Cada prediccion debe guardarse inmediatamente con su identificador. Cuando una e
 
 TextVQA no tiene una sola cadena gold por pregunta; utiliza diez respuestas humanas. Una normalización estandar reduce diferencias superficiales de mayusculas, puntuacion y articulos. La puntuacion VQA evalua la coincidencia con las respuestas de varios anotadores.
 
-Para cada uno de los diez anotadores, se omite su propia respuesta y se cuentan las coincidencias de la predicción con las otras nueve respuestas. Se divide ese recuento entre tres y se limita el resultado a un máximo de uno: `puntuacion_anotador = min(coincidencias_entre_los_otros_nueve / 3, 1)`.
+Para cada uno de los diez anotadores, se omite su propia respuesta y se cuentan las coincidencias de la predicción con las otras nueve respuestas. Se divide ese recuento entre tres y se limita el resultado a un máximo de uno: `puntuacion_anotador = min(coincidencias_entre_los_otros_nueve/3, 1)`.
 
 La puntuación final es el **promedio de las diez puntuaciones individuales**, una por anotador. Una respuesta que coincide con diez anotadores obtiene 1. Una coincidencia con pocos anotadores produce un valor parcial. Es importante registrar la normalización exacta: una implementación simplificada puede no ser numericamente identica al evaluador oficial.
 
@@ -165,7 +165,7 @@ Un intervalo de confianza interno no elimina el posible sesgo del dataset ni el 
 
 #### B8. Grounding y fidelidad de evidencia
 
-Mostrar un fragmento OCR junto a la respuesta no demuestra que la respuesta se derive de ese fragmento. Es posible que el modelo use información visual no textual, memorice una marca conocida o ignore la evidencia agregada. La fidelidad requiere una inspeccion adicional: ¿la evidencia contiene el dato afirmado?, ¿la pregunta exige ese dato?, ¿la prediccion cambia si ocultamos un fragmento clave?
+Mostrar un fragmento OCR junto a la respuesta no demuestra que la respuesta se derive de ese fragmento. Es posible que el modelo use información visual no textual, memorice una marca conocida o ignore la evidencia agregada. La fidelidad requiere una inspeccion adicional: ¿la evidencia contiene el dato afirmado?, ¿la pregunta exige ese dato?, ¿la prediccion cambia si ocultamos un fragmento clave?.
 
 Una prueba de ablacion retira la evidencia OCR y compara con `imagen`. Otra compara el OCR completo con el recuperado. En ambos casos, una diferencia de respuestas no permite determinar una relación causal única, porque se cambian varios factores del prompt. El informe debe distinguir observación de interpretación.
 
@@ -194,16 +194,16 @@ Las métricas de muestra no equivalen a un leaderboard oficial. La evaluación p
 
 La Semana 9 enseñó a instrumentar agentes; la 10, persistencia y recuperación de memoria; la 11, coordinación y JSON inválido; la 12, presupuestos; la 13, por qué el evaluador importa y la regla *lo citado debe estar observado*. La 14 produjo embeddings texto-imagen y métricas de recuperación, además de los negativos difíciles. La 15 usa esos embeddings como recuperador, el principio del grader de la 13 como contrato de trazas y un VLM como verificador. No hay que volver a ejecutar las semanas anteriores; la defensa final exige relacionarlas y explicar dónde termina la evidencia medida.
 
-#### Preguntas para la defensa
+#### Preguntas 
 
 1. ¿En qué difiere un RAG multimodal de un VQA aumentado con OCR?
 2. ¿Por qué `gold_en_observados` es el techo de A1?
 3. ¿Qué significa que una consulta sea *rota* por el VLM, y por qué importa más que la diferencia de medias?
 4. ¿Por qué una cita correcta no demuestra que el modelo usó la evidencia? ¿Qué intervención lo probaría?
 5. ¿Qué cambia si el positivo está en el rango 3 de la recuperación y el VLM elige otra imagen que también describe la caption?
-6. ¿Por qué se remuestrea por imagen y por qué la diferencia A1−A0 es pareada?
+6. ¿Por qué se remuestrea por imagen y por qué la diferencia A1-A0 es pareada?
 7. En TextVQA, ¿por qué `ocr_recuperado` no demuestra RAG sobre una colección externa?
-8. ¿Qué información guardaría para reanudar una corrida interrumpida sin cambiar la configuración?
+8. ¿Qué información guardaría para reanudar una corrida interrumpida sin cambiar la configuración?.
 
 #### Fuentes y lecturas tecnicas
 
