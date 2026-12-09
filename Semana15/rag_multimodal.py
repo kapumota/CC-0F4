@@ -1,4 +1,4 @@
-"""CC-0F4 Semana 15. RAG multimodal con evidencia citada sobre MS COCO val2017.
+"""RAG multimodal con evidencia citada sobre MS COCO val2017.
 
 Sistema evaluado (consulta de texto -> imagen citada, galeria ligera de Semana 14)
   A0_recuperacion   OpenCLIP (embeddings de la Semana 14): responde con la imagen top-1.
