@@ -1,5 +1,5 @@
 # SOLO extension opcional TextVQA / OCR. No instalar para terminar CC-0F4.
-# Se mantiene como referencia de reproduccion, no como entorno de la Semana 15.
+# Se mantiene como referencia de reproduccion, no como entorno de la semana 15.
 # La Parte A usa exclusivamente el requirements.txt global de CC-0F4.
 # TextVQA tambien requiere el binario de sistema tesseract-ocr.
 pytesseract>=0.3.10,<0.4
