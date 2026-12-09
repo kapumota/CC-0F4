@@ -1,4 +1,4 @@
-"""CC-0F4 Semana 15. TextVQA validation real, VLM con imagen sola frente a imagen + evidencia OCR.
+"""TextVQA validation real, VLM con imagen sola frente a imagen + evidencia OCR.
 
 Condiciones
   imagen            pregunta + imagen
@@ -8,7 +8,7 @@ Condiciones
 Notas de honestidad (esta es la Parte B; la Parte A esta en rag_multimodal.py)
   * La 'recuperacion' es lexica y acotada a la imagen; NO es RAG abierto.
   * Si ninguna unidad OCR solapa con la pregunta se devuelve el inicio del OCR y se marca fallback.
-  * La precision VQA aqui sigue el promedio leave-one-out de 10 anotadores; la normalizacion
+  * La precision VQA aqui sigue el promedio leave-one-out de 10 anotadores. La normalizacion
     replica el evaluador estandar salvo su tabla de contracciones.
 No hay datos ni resultados precalculados.
 """
@@ -36,10 +36,8 @@ SEMILLA = 2026
 CONDICIONES = ("imagen", "ocr_recuperado", "ocr_completo")
 CONDICIONES_DEFECTO = ("imagen", "ocr_recuperado")
 
-
-# ----------------------------------------------------------------------------
 # Datos
-# ----------------------------------------------------------------------------
+
 def _sha256(p: Path) -> str:
     h = hashlib.sha256()
     with p.open("rb") as f:
@@ -93,10 +91,8 @@ def check(deep: bool = False) -> list:
             raise ValueError(f"Imagen no verificada: {fn}")
     return rows
 
-
-# ----------------------------------------------------------------------------
 # Metrica VQA
-# ----------------------------------------------------------------------------
+
 _NUM = {"none": "0", "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
         "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
 _ART = {"a", "an", "the"}
@@ -131,9 +127,8 @@ def vqa_accuracy(pred, answers) -> float:
     return sum(accs) / len(accs)
 
 
-# ----------------------------------------------------------------------------
 # Evidencia OCR
-# ----------------------------------------------------------------------------
+
 _STOP = {"what", "which", "where", "who", "how", "does", "do", "the", "a", "an", "is", "are", "of", "on", "in",
          "to", "and", "this", "that", "can", "you", "read", "it", "its", "there", "written", "say", "says"}
 
@@ -177,7 +172,6 @@ def unidades_ocr(row: dict, fuente: str) -> list:
     temp.replace(archivo)
     return unidades
 
-
 def recuperar_evidencia(pregunta: str, unidades: list, top_k: int = 4) -> tuple:
     """Solapamiento lexico (Jaccard) entre terminos de la pregunta y cada unidad OCR.
 
@@ -203,9 +197,8 @@ def ocr_contiene_respuesta(unidades: list, answers: list) -> bool:
     return any(g and (" " + g + " ") in texto for g in {normaliza(a) for a in answers})
 
 
-# ----------------------------------------------------------------------------
 # Evaluacion con VLM real
-# ----------------------------------------------------------------------------
+
 def _cargar_modelo(torch, device):
     from transformers import AutoProcessor
     # La tarjeta de SmolVLM usa AutoModelForMultimodalLM en versiones recientes.
@@ -319,10 +312,8 @@ def run(piloto: int = 0, muestra: int = 0, semilla: int = SEMILLA, condiciones=C
     print("Archivo:", path, "| modo:", modo)
     return path
 
-
-# ----------------------------------------------------------------------------
 # Resumen con incertidumbre (bootstrap por imagen)
-# ----------------------------------------------------------------------------
+
 def _ic_por_imagen(valores, imagenes, draws: int = 2000, seed: int = SEMILLA) -> dict:
     import numpy as np
     v = np.asarray(valores, dtype=float)
