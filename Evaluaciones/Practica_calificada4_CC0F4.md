@@ -6,7 +6,7 @@
 **Cobertura:** Semanas 11 y 12, con reutilización de las entregas anteriores  
 **Duración propuesta:** 5 días calendario  
 **Modalidad:** individual, excepto el grupo de dos estudiantes previamente autorizado  
-**Entregables:** repositorio GitHub, máximo 4 diapositivas de contenido, demostración y defensa oral.  
+**Entregables:** repositorio GitHub y video individual de demostración técnica; máximo 4 diapositivas de contenido como apoyo opcional al video.  
 **Nota máxima:** 20 puntos
 
 ### 1. Propósito
@@ -55,21 +55,33 @@ Muestra las diferencias B − A en éxito y costo. Examina la utilidad para λ =
 
 Los ejemplos no son nuevos proyectos. Se permite otra intervención equivalente, justificada en el dominio elegido.
 
-### 5. Entrega y defensa
+### 5. Entrega y video
 
-Añade `pc4/` al mismo repositorio: README con hipótesis, diseño y conclusión; código o notebook ejecutable; casos y referencias permitidas; configuración; resultados por tarea y trazas; instrucciones de reproducción; y diapositivas. Reutiliza módulos anteriores. Incluye una fuente primaria pertinente y relaciona la decisión con las semanas 11 y 12. Declara el uso de IA y las contribuciones individuales cuando corresponda.
+Añade `pc4/` al mismo repositorio: README con hipótesis, diseño y conclusión; código o notebook ejecutable; casos y referencias permitidas; configuración; resultados por tarea y trazas; instrucciones de reproducción; y enlace al video individual (y diapositivas, si se utilizan). Reutiliza módulos anteriores. Incluye una fuente primaria pertinente y relaciona la decisión con las semanas 11 y 12. Declara el uso de IA y las contribuciones individuales cuando corresponda.
 
-Defensa propuesta: 5 minutos de exposición y demostración, y 5 minutos de preguntas por estudiante. Demuestra una ejecución y explica el origen de una métrica, el costo de la intervención y un fallo observado.
+No habrá exposición presencial ni virtual en directo, ni ronda de preguntas. La evaluación del dominio técnico se realizará mediante un video de 8 a 10 minutos por estudiante. En el grupo de dos estudiantes previamente autorizado, el repositorio puede ser compartido, pero cada integrante debe entregar su propio video y explicar sus contribuciones individuales.
+
+El video debe incluir:
+
+- Identificación del estudiante, tema del proyecto y commit evaluado. Explicación de la arquitectura, el código relevante y la diferencia concreta entre A y B.
+- Justificación de la hipótesis, la intervención, las variables controladas y la separación entre desarrollo y prueba.
+- Demostración de una ejecución real, mostrando el código, las entradas, las salidas y las trazas correspondientes.
+- Explicación del cálculo de éxito, costo y utilidad para ambos valores de λ, utilizando los resultados registrados en el repositorio.
+- Análisis de los casos favorable y desfavorable cuando existan, limitaciones y justificación de la configuración seleccionada.
+
+La narración debe ser propia del estudiante. No basta leer diapositivas, mostrar capturas estáticas o presentar resultados sin explicar su procedencia. No se califica la edición audiovisual. El enlace debe estar en `pc4/README.md`, ser accesible al docente sin solicitar permisos adicionales y permanecer disponible durante la evaluación y el periodo de reclamos. El video y los resultados deben corresponder al mismo commit evaluado.
 
 ### 6. Rúbrica
 
 | Criterio | Puntos |
 |---|---:|
-| Dominio técnico y defensa: arquitectura (4), diseño experimental (4), interpretación calidad-costo (4) | 12 |
-| Experimento controlado y demostración reproducible | 4 |
+| Video individual y dominio técnico: arquitectura e intervención (3), diseño experimental y demostración (3), interpretación calidad-costo y limitaciones (4) | 10 |
+| Experimento controlado y reproducible: implementación y control de variables (3), resultados completos, trazas y reproducción (3) | 6 |
 | Fundamentos y fuente primaria | 2 |
 | Claridad, trazabilidad y organización | 2 |
 | **Total** | **20** |
+
+La ausencia de un video accesible y evaluable implica 0 de los 10 puntos correspondientes al video. La ausencia de evidencia en el repositorio se califica en los criterios correspondientes; el video no sustituye el código, los resultados ni las trazas. Los criterios se califican de manera independiente según la evidencia presentada. En el grupo autorizado, el puntaje del video es individual.
 
 No se exige GPU, fine-tuning, APIs de pago ni un framework específico. Los experimentos que evalúan un LLM requieren inferencias reales. Una mejora inexistente o negativa no reduce por sí misma la nota si el análisis es riguroso.
 
