@@ -6,7 +6,7 @@
 **Cobertura:** Semanas 13 a 15 según la programación del curso, con integración de las entregas anteriores  
 **Duración propuesta:** 5 días calendario  
 **Modalidad:** individual, excepto el grupo de dos estudiantes previamente autorizado  
-**Entregables:** repositorio GitHub, máximo 4 diapositivas de contenido, demostración y defensa oral  
+**Entregables:** repositorio GitHub y video individual de demostración técnica; máximo 4 diapositivas de contenido como apoyo opcional al video  
 **Nota máxima:** 20 puntos
 
 ### 1. Propósito
@@ -84,23 +84,35 @@ Formula una pregunta técnica, identifica los componentes reutilizables y los nu
 
 Los ejemplos son orientativos. Para multimodalidad, justifica las modalidades y utiliza evidencia real; no basta convertir texto en imagen. Una prueba con tres casos es un piloto de factibilidad, no validación científica definitiva.
 
-### 4. Entrega y defensa
+### 4. Entrega y video
 
-Añade `pc5/` al mismo repositorio: README, código o notebook ejecutable, casos y referencias permitidas, resultados por ejecución, trazas, prueba de transferencia e instrucciones de reproducción. Incluye una fuente primaria relacionada con la extensión y declara uso de IA y aportes individuales cuando corresponda. Conserva los resultados desfavorables y el commit evaluado en PC4.
+Añade `pc5/` al mismo repositorio: README, código o notebook ejecutable, casos y referencias permitidas, resultados por ejecución, trazas, prueba de transferencia, instrucciones de reproducción y enlace al video individual (y diapositivas, si se utilizan). Incluye una fuente primaria relacionada con la extensión y declara uso de IA y aportes individuales cuando corresponda. Conserva los resultados desfavorables y el commit evaluado en PC4.
 
-Defensa propuesta: 5 minutos de exposición y demostración, y 5 minutos de preguntas por estudiante. Explica un fallo, la diferencia entre éxito y confiabilidad, el alcance de la evidencia y qué cambiaría para resolver otro problema de IA.
+No habrá exposición presencial ni virtual en directo, ni ronda de preguntas. La evaluación del dominio técnico se realizará mediante un video de 8 a 10 minutos por estudiante. En el grupo de dos estudiantes previamente autorizado, el repositorio puede ser compartido, pero cada integrante debe entregar su propio video y explicar sus contribuciones individuales.
 
-**Pregunta obligatoria para la defensa oral:** ¿Por qué un sistema con una tasa de éxito promedio superior al 80 % puede presentar un pass³ empírico de solamente el 50 %? ¿Qué implicaciones tendría este comportamiento en el dominio de tu proyecto?
+El video debe incluir:
+
+- Identificación del estudiante, tema del proyecto y commit evaluado. Explicación de la configuración congelada y su relación con PC4.
+- Explicación de los casos originales, las variantes, los resultados esperados y el protocolo de robustez, incluyendo la demostración de una ejecución real con código, entradas, salidas y trazas.
+- Cálculo e interpretación de las métricas de éxito, confiabilidad, respuestas sin respaldo, abstención y costo cuando correspondan, utilizando los resultados registrados en el repositorio. Explica los errores observados, si existen, y los límites de la evidencia.
+- Explicación y demostración de la prueba de transferencia, los componentes reutilizados, el baseline, la métrica y una limitación o fallo.
+- Respuesta razonada a la pregunta obligatoria indicada a continuación.
+
+La narración debe ser propia del estudiante. No basta leer diapositivas, mostrar capturas estáticas o presentar resultados sin explicar su procedencia. No se califica la edición audiovisual. El enlace debe estar en `pc5/README.md`, ser accesible al docente sin solicitar permisos adicionales y permanecer disponible durante la evaluación y el periodo de reclamos. El video y los resultados deben corresponder al mismo commit evaluado.
+
+**Pregunta obligatoria que debe responderse en el video:** ¿Por qué un sistema con una tasa de éxito promedio superior al 80 % puede presentar un pass³ empírico de solamente el 50 %? ¿Qué implicaciones tendría este comportamiento en el dominio de tu proyecto?
 
 ### 5. Rúbrica
 
 | Criterio | Puntos |
 |---|---:|
-| Dominio técnico y defensa: robustez (4), métricas y límites (4), transferencia (4) | 12 |
-| Evaluación reproducible (3) y piloto de transferencia (1) | 4 |
+| Video individual y dominio técnico: robustez y demostración (3), métricas, confiabilidad y límites, incluida la pregunta obligatoria (4), transferencia (3) | 10 |
+| Evaluación reproducible de robustez (4) y piloto de transferencia reproducible (2) | 6 |
 | Fundamentos y fuente primaria | 2 |
 | Claridad, trazabilidad y organización | 2 |
 | **Total** | **20** |
+
+La ausencia de un video accesible y evaluable implica 0 de los 10 puntos correspondientes al video. La ausencia de evidencia en el repositorio se califica en los criterios correspondientes; el video no sustituye el código, los resultados ni las trazas. Los criterios se califican de manera independiente según la evidencia presentada. En el grupo autorizado, el puntaje del video es individual.
 
 No se exige GPU, APIs de pago, interfaces gráficas ni entrenamiento de modelos. Las simulaciones solo sirven para pruebas funcionales; no sustituyen la inferencia real cuando se evalúa un LLM. No se premia ocultar errores ni obtener puntuaciones perfectas sin evidencia.
 
