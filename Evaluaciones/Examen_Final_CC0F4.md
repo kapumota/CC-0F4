@@ -3,7 +3,7 @@
 
 **Curso:** CC0F4 - Tópicos de Ciencia de la Computación I  
 **Periodo:** 2026-2  
-**Cobertura:** Semanas 1 a 15, con integración de PC1 a PC5 y del examen parcial (EP)  
+**Cobertura:** Semanas 1 al 15, con integración de PC1 a PC5 y del examen parcial (EP)  
 **Publicación:** sábado 12 de diciembre de 2026  
 **Entrega:** miércoles 23 de diciembre de 2026, hasta las 17:59  
 **Exposición:** miércoles 23 de diciembre de 2026, hasta las 19:59  
