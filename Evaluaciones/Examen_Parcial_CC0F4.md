@@ -3,7 +3,7 @@
 
 **Curso:** CC0F4 - Tópicos de Ciencia de la Computación I  
 **Periodo:** 2026-2  
-**Cobertura:** Semanas 1 a 7  
+**Cobertura:** Semanas 1 al 7  
 **Publicación:** lunes 19 de octubre de 2026  
 **Fecha máxima de entrega y presentación:** jueves 29 de octubre de 2026, durante la Semana 9  
 **Modalidad:** individual, excepto el único grupo de dos estudiantes ya conformado  
